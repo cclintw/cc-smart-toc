@@ -1,0 +1,771 @@
+# Copyright (C) 2026 Chance Lin
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Smart Table of Contents 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cc-smart-toc\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-02-27T10:06:16+00:00\n"
+"PO-Revision-Date: 2026-02-27T10:06:16+00:00\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: cc-smart-toc\n"
+"Language: zh_TW\n"
+
+#. Plugin Name of the plugin
+#: cc-smart-toc.php includes/settings-page.php:142
+msgid "Smart Table of Contents"
+msgstr "Smart Table of Contents"
+
+#. Description of the plugin
+#: cc-smart-toc.php
+msgid ""
+"A powerful and flexible Table of Contents plugin: supports H2–H6 extraction, "
+"numbering, scrollspy, and multiple display positions."
+msgstr "一款強大且彈性的 WordPress 目錄外掛：支援擷取 H2–H6 標題、標號編排、Scrollspy 高亮提示，以及多種顯示位置。"
+
+#. Author of the plugin
+#: cc-smart-toc.php
+msgid "Chance Lin"
+msgstr "Chance Lin"
+
+#. Author URI of the plugin
+#: cc-smart-toc.php
+msgid "https://cclin.cc"
+msgstr "https://cclin.cc"
+
+#: cc-smart-toc.php:90
+msgid "CC TOC Settings"
+msgstr "CC TOC 設定"
+
+#: cc-smart-toc.php:91
+msgid "Smart TOC"
+msgstr "Smart TOC"
+
+#: cc-smart-toc.php:1252 includes/settings-page.php:539
+#: includes/settings-page.php:1184
+msgid "Table of Contents"
+msgstr "目錄"
+
+#: cc-smart-toc.php:1255 cc-smart-toc.php:1799
+msgid "Collapse table of contents"
+msgstr "收合目錄"
+
+#: cc-smart-toc.php:1255 cc-smart-toc.php:1798
+msgid "Expand table of contents"
+msgstr "展開目錄"
+
+#: cc-smart-toc.php:1560 cc-smart-toc.php:1801
+msgid "Show table of contents"
+msgstr "顯示目錄"
+
+#: cc-smart-toc.php:1674
+msgid "Type to search taxonomies…"
+msgstr "輸入以搜尋分類法…"
+
+#: cc-smart-toc.php:1675 includes/settings-page.php:245
+msgid "Type to search posts…"
+msgstr "輸入以搜尋文章…"
+
+#: cc-smart-toc.php:1800
+msgid "Hide table of contents"
+msgstr "隱藏目錄"
+
+#: cc-smart-toc.php:2040
+msgid "Smart TOC (Sidebar)"
+msgstr "Smart TOC（側邊欄）"
+
+#: cc-smart-toc.php:2041
+msgid "Insert TOC into sidebar with fixed scroll threshold"
+msgstr "將目錄插入側邊欄，並支援捲動後固定顯示（門檻值）"
+
+#: cc-smart-toc.php:2109
+msgid "This widget uses the global fixed threshold setting."
+msgstr "此小工具使用全域的固定門檻設定。"
+
+#: includes/settings-page.php:153
+msgid "Basic Settings"
+msgstr "基本設定"
+
+#: includes/settings-page.php:154
+msgid "Configure the basic settings for the table of contents."
+msgstr "設定目錄的基本選項。"
+
+#: includes/settings-page.php:163
+msgid "Enabled Post Types"
+msgstr "啟用的文章類型"
+
+#: includes/settings-page.php:188
+msgid "Exclude Terms"
+msgstr "排除分類項目"
+
+#: includes/settings-page.php:195
+msgid "Type to search terms…"
+msgstr "輸入以搜尋分類項目…"
+
+#: includes/settings-page.php:227
+msgid ""
+"Selected terms (categories/tags/custom terms) will be excluded from TOC "
+"processing."
+msgstr "選取的分類項目（分類／標籤／自訂分類）將不納入目錄處理。"
+
+#: includes/settings-page.php:238
+msgid "Exclude Posts"
+msgstr "排除文章"
+
+#: includes/settings-page.php:263
+msgid "Selected posts will be excluded from TOC processing."
+msgstr "選取的文章將不納入目錄處理。"
+
+#: includes/settings-page.php:271
+msgid "Maximum Heading Depth"
+msgstr "最大標題層級深度"
+
+#: includes/settings-page.php:276
+msgid "Display up to H2"
+msgstr "顯示至 H2"
+
+#: includes/settings-page.php:280
+msgid "Display up to H3"
+msgstr "顯示至 H3"
+
+#: includes/settings-page.php:284
+msgid "Display up to H4"
+msgstr "顯示至 H4"
+
+#: includes/settings-page.php:288
+msgid "Display up to H5"
+msgstr "顯示至 H5"
+
+#: includes/settings-page.php:292
+msgid "Display up to H6"
+msgstr "顯示至 H6"
+
+#: includes/settings-page.php:298
+msgid "Select how deep the Table of Contents should expand."
+msgstr "選擇目錄要展開到多深的層級。"
+
+#: includes/settings-page.php:306
+msgid "Display When"
+msgstr "當標題數量達到"
+
+#: includes/settings-page.php:317
+msgid "or more headings are present"
+msgstr "個或超過時才顯示目錄"
+
+#: includes/settings-page.php:324
+msgid "Uninstall"
+msgstr "解除安裝"
+
+#: includes/settings-page.php:334
+msgid "Delete plugin settings when uninstalling this plugin"
+msgstr "解除安裝外掛時刪除外掛設定"
+
+#: includes/settings-page.php:338
+msgid ""
+"If enabled, all plugin options will be removed when you uninstall the "
+"plugin. If disabled, settings will be kept in the database."
+msgstr "啟用後，移除外掛時會清除所有外掛選項以及設定值。"
+
+#: includes/settings-page.php:349
+msgid "Display Position"
+msgstr "顯示位置"
+
+#: includes/settings-page.php:358
+msgid "Display In-Content TOC (Auto Insert)"
+msgstr "在內容中顯示目錄（自動插入）"
+
+#: includes/settings-page.php:370
+msgid "Position in Content"
+msgstr "內容中的插入位置"
+
+#: includes/settings-page.php:374
+msgid "Top of content"
+msgstr "內容最上方"
+
+#: includes/settings-page.php:377
+msgid "Before first heading"
+msgstr "第一個標題之前"
+
+#: includes/settings-page.php:380
+msgid "After first paragraph"
+msgstr "第一段之後"
+
+#: includes/settings-page.php:385
+msgid "Initial display settings"
+msgstr "初始顯示狀態"
+
+#: includes/settings-page.php:390
+msgid "Expanded"
+msgstr "展開"
+
+#: includes/settings-page.php:396
+msgid "Collapsed"
+msgstr "收合"
+
+#: includes/settings-page.php:403
+msgid "Display Floating Side TOC (Fixed)"
+msgstr "顯示浮動側邊目錄（固定）"
+
+#: includes/settings-page.php:415
+msgid "TOC Display Position"
+msgstr "目錄顯示位置"
+
+#: includes/settings-page.php:419
+msgid "Left"
+msgstr "左側"
+
+#: includes/settings-page.php:424
+msgid "Right"
+msgstr "右側"
+
+#: includes/settings-page.php:428
+msgid "TOC Toggle Position"
+msgstr "目錄開關位置"
+
+#: includes/settings-page.php:432
+msgid "Top"
+msgstr "上方"
+
+#: includes/settings-page.php:437
+msgid "Middle"
+msgstr "中間"
+
+#: includes/settings-page.php:442
+msgid "Bottom"
+msgstr "下方"
+
+#: includes/settings-page.php:449
+msgid "TOC Top Offset"
+msgstr "目錄上方偏移"
+
+#: includes/settings-page.php:456 includes/settings-page.php:467
+msgid "px"
+msgstr "像素(px)"
+
+#: includes/settings-page.php:460
+msgid "TOC Side Offset"
+msgstr "目錄側邊偏移"
+
+#: includes/settings-page.php:477
+msgid "Click to close the table of contents on desktop"
+msgstr "在桌面版點擊後收合目錄"
+
+#: includes/settings-page.php:492
+msgid "Display in Widgets"
+msgstr "在小工具中顯示"
+
+#: includes/settings-page.php:497
+msgid "Fix TOC Position After Scrolling"
+msgstr "捲動後固定目錄位置"
+
+#: includes/settings-page.php:505
+msgid ""
+"When the user scrolls down to this vertical offset (in pixels), the sidebar "
+"widget TOC will become fixed to the top of the screen. You may adjust this "
+"value to avoid overlapping with a sticky header or navigation bar."
+msgstr "當使用者捲動到此垂直位移（像素）時，側邊欄小工具目錄將固定在螢幕頂端。你可以調整此值，以避免與固定式頁首或導覽列重疊。"
+
+#: includes/settings-page.php:508
+msgid ""
+"Go to Appearance -> Widgets and add this plugin to your desired sidebar."
+msgstr "請前往 外觀 → 小工具，將此外掛加入你想使用的側邊欄。"
+
+#: includes/settings-page.php:524
+msgid "Title and List Style"
+msgstr "標題與清單樣式"
+
+#: includes/settings-page.php:525
+msgid ""
+"Configure the lists or numbering style and title for the table of contents."
+msgstr "設定目錄的清單、編號樣式與標題。"
+
+#: includes/settings-page.php:534
+msgid "Table of Contents Title"
+msgstr "目錄標題"
+
+#: includes/settings-page.php:546
+msgid "Default Counter Style"
+msgstr "預設項目清單樣式"
+
+#: includes/settings-page.php:552 includes/settings-page.php:778
+msgid "Basic"
+msgstr "基本"
+
+#: includes/settings-page.php:553 includes/settings-page.php:667
+#: includes/settings-page.php:688 includes/settings-page.php:706
+#: includes/settings-page.php:722 includes/settings-page.php:753
+#: includes/settings-page.php:1077
+msgid "None"
+msgstr "無"
+
+#: includes/settings-page.php:555 includes/settings-page.php:677
+#: includes/settings-page.php:696 includes/settings-page.php:713
+#: includes/settings-page.php:724
+msgid "Disc"
+msgstr "實心圓點"
+
+#: includes/settings-page.php:557 includes/settings-page.php:709
+msgid "Circle"
+msgstr "空心圓"
+
+#: includes/settings-page.php:559
+msgid "Square"
+msgstr "方塊"
+
+#: includes/settings-page.php:561
+msgid "Hyphen"
+msgstr "連字號"
+
+#: includes/settings-page.php:563 includes/settings-page.php:674
+#: includes/settings-page.php:694
+msgid "Bullet"
+msgstr "實心圓"
+
+#: includes/settings-page.php:565
+msgid "Dot"
+msgstr "圓點"
+
+#: includes/settings-page.php:567
+msgid "Arrow"
+msgstr "箭頭"
+
+#: includes/settings-page.php:569
+msgid "Double Arrow"
+msgstr "雙箭頭"
+
+#: includes/settings-page.php:571
+msgid "Medium Arrow"
+msgstr "中型箭頭"
+
+#: includes/settings-page.php:577
+msgid "Numbered"
+msgstr "編號"
+
+#: includes/settings-page.php:578 includes/settings-page.php:669
+#: includes/settings-page.php:690
+msgid "Number"
+msgstr "數字"
+
+#: includes/settings-page.php:582
+msgid "Decimal Leading Zero"
+msgstr "十進位（補零）"
+
+#: includes/settings-page.php:586
+msgid "Decimal"
+msgstr "十進位"
+
+#: includes/settings-page.php:590
+msgid "Upper Roman"
+msgstr "羅馬數字（大寫）"
+
+#: includes/settings-page.php:594
+msgid "Lower Roman"
+msgstr "羅馬數字（小寫）"
+
+#: includes/settings-page.php:598
+msgid "Upper Alpha"
+msgstr "英文字母（大寫）"
+
+#: includes/settings-page.php:602
+msgid "Lower Alpha"
+msgstr "英文字母（小寫）"
+
+#: includes/settings-page.php:606
+msgid "CJK Informal"
+msgstr "中文數字（常用）"
+
+#: includes/settings-page.php:610
+msgid "CJK Formal"
+msgstr "中文數字（大寫）"
+
+#: includes/settings-page.php:614
+msgid "APA Chinese"
+msgstr "APA（中文）"
+
+#: includes/settings-page.php:618
+msgid "APA English"
+msgstr "APA（英文）"
+
+#: includes/settings-page.php:624
+msgid "Mixed"
+msgstr "混合"
+
+#: includes/settings-page.php:651
+msgid "Custom Counter Style"
+msgstr "自訂項目清單樣式"
+
+#: includes/settings-page.php:659
+msgid "Enable custom mode (overrides all preset styles above)"
+msgstr "啟用自訂模式（將覆寫上述所有預設樣式）"
+
+#: includes/settings-page.php:665
+msgid "H2 Style:"
+msgstr "H2 樣式："
+
+#: includes/settings-page.php:671 includes/settings-page.php:692
+msgid "Zero Number"
+msgstr "補零數字"
+
+#: includes/settings-page.php:679 includes/settings-page.php:698
+#: includes/settings-page.php:715 includes/settings-page.php:726
+msgid "Dash"
+msgstr "破折號"
+
+#: includes/settings-page.php:686
+msgid "H3 Style:"
+msgstr "H3 樣式："
+
+#: includes/settings-page.php:704
+msgid "H4 Style:"
+msgstr "H4 樣式："
+
+#: includes/settings-page.php:711 includes/settings-page.php:728
+msgid "Chevron"
+msgstr "箭頭符號"
+
+#: includes/settings-page.php:720
+msgid "H5 Style:"
+msgstr "H5 樣式："
+
+#: includes/settings-page.php:740
+msgid "Appearance & Colors"
+msgstr "外觀與色彩"
+
+#: includes/settings-page.php:748
+msgid "Frame Style"
+msgstr "框線樣式"
+
+#: includes/settings-page.php:754
+msgid "Thin"
+msgstr "細框線"
+
+#: includes/settings-page.php:755
+msgid "Thick"
+msgstr "粗框線"
+
+#: includes/settings-page.php:756
+msgid "Top & Bottom"
+msgstr "上下框線"
+
+#: includes/settings-page.php:757 includes/settings-page.php:1081
+msgid "Shadow"
+msgstr "陰影"
+
+#: includes/settings-page.php:771
+msgid "Theme Color"
+msgstr "主題配色"
+
+#: includes/settings-page.php:781
+msgid "Default (Theme)"
+msgstr "預設（沿用佈景主題）"
+
+#: includes/settings-page.php:785
+msgid "Transparent"
+msgstr "透明"
+
+#: includes/settings-page.php:789 includes/settings-page.php:934
+msgid "White"
+msgstr "白色"
+
+#: includes/settings-page.php:793 includes/settings-page.php:935
+msgid "Light"
+msgstr "淺色"
+
+#: includes/settings-page.php:798 includes/settings-page.php:936
+msgid "Dark"
+msgstr "深色"
+
+#: includes/settings-page.php:806
+msgid "Reading Mode"
+msgstr "閱讀模式"
+
+#: includes/settings-page.php:809
+msgid "Misty Harbor Blue"
+msgstr "霧港藍"
+
+#: includes/settings-page.php:813
+msgid "Pine Smoke Green"
+msgstr "松煙綠"
+
+#: includes/settings-page.php:817
+msgid "Aged Paper Umber"
+msgstr "舊紙赭"
+
+#: includes/settings-page.php:821
+msgid "Ink Maroon"
+msgstr "墨紅"
+
+#: includes/settings-page.php:825
+msgid "Nightbook Purple"
+msgstr "夜讀紫"
+
+#: includes/settings-page.php:832
+msgid "Block Mode"
+msgstr "區塊模式"
+
+#: includes/settings-page.php:835
+msgid "Misty Harbor Blue (Block)"
+msgstr "霧港藍（區塊）"
+
+#: includes/settings-page.php:839
+msgid "Pine Smoke Green (Block)"
+msgstr "松煙綠（區塊）"
+
+#: includes/settings-page.php:843
+msgid "Aged Paper Umber (Block)"
+msgstr "舊紙赭（區塊）"
+
+#: includes/settings-page.php:847
+msgid "Ink Maroon (Block)"
+msgstr "墨紅（區塊）"
+
+#: includes/settings-page.php:851
+msgid "Nightbook Purple (Block)"
+msgstr "夜讀紫（區塊）"
+
+#: includes/settings-page.php:858
+msgid "Highlight Mode"
+msgstr "高亮模式"
+
+#: includes/settings-page.php:861
+msgid "Pink × Cyan"
+msgstr "粉紅 × 青藍"
+
+#: includes/settings-page.php:865
+msgid "Indigo × Amber"
+msgstr "靛藍 × 琥珀"
+
+#: includes/settings-page.php:869
+msgid "Purple × Teal"
+msgstr "紫 × 青綠"
+
+#: includes/settings-page.php:873
+msgid "Red × Mint"
+msgstr "紅 × 薄荷"
+
+#: includes/settings-page.php:878
+msgid "Navy × Lime"
+msgstr "海軍藍 × 萊姆"
+
+#: includes/settings-page.php:932
+msgid "Theme"
+msgstr "主題"
+
+#: includes/settings-page.php:933
+msgid "Clear"
+msgstr "透明"
+
+#: includes/settings-page.php:938
+msgid "Calm"
+msgstr "沉靜"
+
+#: includes/settings-page.php:939
+msgid "Pine"
+msgstr "松綠"
+
+#: includes/settings-page.php:940
+msgid "Aged"
+msgstr "舊紙"
+
+#: includes/settings-page.php:941
+msgid "Ink"
+msgstr "墨色"
+
+#: includes/settings-page.php:942
+msgid "Night"
+msgstr "夜色"
+
+#: includes/settings-page.php:944
+msgid "Mist"
+msgstr "薄霧"
+
+#: includes/settings-page.php:945
+msgid "Moss"
+msgstr "苔綠"
+
+#: includes/settings-page.php:946
+msgid "Page"
+msgstr "書頁"
+
+#: includes/settings-page.php:947
+msgid "Wine"
+msgstr "酒紅"
+
+#: includes/settings-page.php:948
+msgid "Star"
+msgstr "星光"
+
+#: includes/settings-page.php:951
+msgid "Neon"
+msgstr "霓虹"
+
+#: includes/settings-page.php:952
+msgid "Epic"
+msgstr "史詩"
+
+#: includes/settings-page.php:953
+msgid "Nova"
+msgstr "新星"
+
+#: includes/settings-page.php:954
+msgid "Pulse"
+msgstr "脈動"
+
+#: includes/settings-page.php:955
+msgid "Quest"
+msgstr "征途"
+
+#: includes/settings-page.php:1046
+msgid "Custom Appearance & Colors"
+msgstr "自訂外觀與色彩"
+
+#: includes/settings-page.php:1058
+msgid "Title Color"
+msgstr "標題顏色"
+
+#: includes/settings-page.php:1059
+msgid "Link Color"
+msgstr "連結顏色"
+
+#: includes/settings-page.php:1060
+msgid "Background Color"
+msgstr "背景顏色"
+
+#: includes/settings-page.php:1061
+msgid "Border Color"
+msgstr "框線顏色"
+
+#: includes/settings-page.php:1062
+msgid "Hover Color"
+msgstr "滑鼠移入顏色"
+
+#: includes/settings-page.php:1063
+msgid "Items Color"
+msgstr "項目文字顏色"
+
+#: includes/settings-page.php:1078
+msgid "Thin Border"
+msgstr "細框線"
+
+#: includes/settings-page.php:1079
+msgid "Thick Border"
+msgstr "粗框線"
+
+#: includes/settings-page.php:1080
+msgid "Top & Bottom Border"
+msgstr "上下框線"
+
+#: includes/settings-page.php:1089
+msgid "Border Style"
+msgstr "框線樣式"
+
+#: includes/settings-page.php:1128
+msgid "(Blank means transparent)"
+msgstr "（留空表示透明）"
+
+#: includes/settings-page.php:1140
+msgid "Apply \"Custom Frame & Colors\" to:"
+msgstr "套用「自訂框線與色彩」到："
+
+#: includes/settings-page.php:1145
+msgid "In-content TOC (Auto Insert)"
+msgstr "內容內目錄（自動插入）"
+
+#: includes/settings-page.php:1146
+msgid "Floating Side TOC (Fixed)"
+msgstr "浮動側邊目錄（固定）"
+
+#: includes/settings-page.php:1147
+msgid "Sidebar Widget"
+msgstr "側邊欄小工具"
+
+#: includes/settings-page.php:1195
+msgid "Heading Level 1-1"
+msgstr "標題層級 1-1"
+
+#: includes/settings-page.php:1201
+msgid "Heading Level 1-2"
+msgstr "標題層級 1-2"
+
+#: includes/settings-page.php:1206
+msgid "Heading Level 2-2-1"
+msgstr "標題層級 2-2-1"
+
+#: includes/settings-page.php:1212 includes/settings-page.php:1252
+msgid "Heading Level 3-1-1"
+msgstr "標題層級 3-1-1"
+
+#: includes/settings-page.php:1218 includes/settings-page.php:1257
+msgid "Heading Level 3-1-2"
+msgstr "標題層級 3-1-2"
+
+#: includes/settings-page.php:1224
+msgid "Heading Level 2-2-2"
+msgstr "標題層級 2-2-2"
+
+#: includes/settings-page.php:1230
+msgid "Heading Level 3-2-1"
+msgstr "標題層級 3-2-1"
+
+#: includes/settings-page.php:1236
+msgid "Heading Level 2-2-3"
+msgstr "標題層級 2-2-3"
+
+#: includes/settings-page.php:1241
+msgid "Heading Level 1-3"
+msgstr "標題層級 1-3"
+
+#: includes/settings-page.php:1246
+msgid "Heading Level 2-3-1"
+msgstr "標題層級 2-3-1"
+
+#: includes/settings-page.php:1263
+msgid "Heading Level 1-4"
+msgstr "標題層級 1-4"
+
+#: includes/settings-page.php:1269
+msgid "Border disabled for this theme."
+msgstr "此主題已停用框線。"
+
+#: includes/settings-page.php:1280 includes/settings-page.php:1287
+msgid "Custom CSS"
+msgstr "自訂 CSS"
+
+#: includes/settings-page.php:1292
+msgid ""
+".cc-toc { }\n"
+".cc-toc ul li { }"
+msgstr ""
+".cc-toc { }\n"
+".cc-toc ul li { }"
+
+#: includes/settings-page.php:1297
+msgid "Custom CSS will be applied to the TOC frontend output only."
+msgstr "自訂 CSS 僅會套用於前台目錄輸出。"
+
+#: includes/settings-page.php:1306
+msgid "Shortcode & Block Editor"
+msgstr "短代碼與區塊編輯器"
+
+#: includes/settings-page.php:1315
+msgid "Shortcode"
+msgstr "短代碼"
+
+#: includes/settings-page.php:1322
+#, php-format
+msgid ""
+"Shortcode usage example: %s. Use the shortcode to insert the table of "
+"contents anywhere in a post. In code, use add_shortcode(\"cc_toc\")."
+msgstr "短代碼用法範例：%s。你可以使用短代碼將目錄插入文章中的任何位置；在程式碼中可使用 add_shortcode(\"cc_toc\")."
+
+#: includes/settings-page.php:1333
+msgid "Block Editor"
+msgstr "區塊編輯器"
+
+#: includes/settings-page.php:1336
+msgid "In the block editor, you can insert Smart TOC anywhere in a post."
+msgstr "在區塊編輯器中，你可以將 Smart TOC 插入文章中的任何位置。"

@@ -1,0 +1,47 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# macOS Thumbnails
+._*
+
+# macOS Spotlight
+.Spotlight-V100
+.Trashes
+
+# macOS Folders
+.fseventsd
+
+# Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+
+# Node
+node_modules/
+
+# npm
+package-lock.json
+yarn.lock
+
+# Build
+dist/
+build/
+
+# Composer
+/vendor/
+
+# Temporary files
+*.tmp
+*.swp
+
+# OS files
+Thumbs.db
+
+# ZIP builds
+*.zip

@@ -1,0 +1,418 @@
+
+.cc-toc-inline {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px auto
+}
+
+.cc-toc {
+    background: var(--cc-toc-bg);
+    border-width: var(--cc-toc-border-width);
+    border-color: var(--cc-toc-border-color);
+    box-shadow: var(--cc-toc-shadow);
+    border-style: var(--cc-toc-border-style);
+    border-radius: 8px;
+    padding: 10px 10px;
+    margin-bottom: 2rem;
+    font-family: inherit;
+}
+
+@media (max-width:768px){
+  .cc-toc-sidebar{
+    display:none;
+  }
+}
+
+
+.cc-toc a {
+    position: relative
+}
+
+.cc-toc:not(.theme-color) a {
+    text-decoration: none
+}
+
+.cc-toc:not(.theme-color) a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--cc-toc-text)
+}
+
+.cc-toc[style*="--cc-toc-border-tb:1"] {
+    border-left-width: 0;
+    border-right-width: 0;
+    border-radius: 0
+}
+
+.cc-toc.frame-shadow {
+  border-width: 0;
+}
+
+.cc-toc-title-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cc-toc-title-wrap,
+.cc-toc.title {
+    color: var(--cc-toc-title)
+}
+
+.cc-toc-title-wrap .cc-toc-toggle-btn {
+    cursor: pointer
+}
+
+.cc-toc-inline .cc-toc {
+    padding: 0px 2rem;
+}
+
+.cc-toc-inline .cc-toc-title-wrap {
+    font-weight: 500;
+    font-size: 1.2rem;
+    padding:20px 0;
+}
+.cc-toc-inline .cc-toc-list.open{
+  margin-bottom:40px;
+}
+
+.cc-toc-toggle-btn {
+    font-size: 12px;
+    padding: 2px 6px;
+    cursor: pointer;
+    background-color: transparent;
+    border: none
+}
+
+button.cc-toc-toggle-btn:focus,
+button.cc-toc-toggle-btn:hover {
+    background-color:transparent;
+    color: inherit;
+    outline: none;
+    border: none
+}
+
+.cc-toc-list {
+    margin: 0;
+    list-style: none;
+    margin-left: 0;
+    padding-left: 0
+}
+
+.cc-toc-list li {
+    margin-bottom: 0
+}
+
+ul.cc-toc-sub {
+    margin-bottom: 0;
+    margin: 0;
+    padding-left: 1.618em
+}
+
+.cc-toc-inline .cc-toc-list,
+.cc-toc-block .cc-toc-list,
+.cc-toc-sidebar .cc-toc-list {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease;
+    margin-top: 0
+}
+
+.cc-toc.cc-toc-block {
+    margin-bottom: 0;
+    padding: 0;
+    border: none
+}
+
+.cc-toc-inline .cc-toc-list.open,
+.cc-toc-block .cc-toc-list.open,
+.cc-toc-sidebar .cc-toc-list.open {
+    max-height: 1000px
+}
+
+.cc-toc-h2 {
+    font-size: .95em;
+    padding-top:2px;
+}
+
+.cc-toc-h3 {
+    font-size: .9em;
+    padding-bottom: 2px
+}
+
+.cc-toc-h4,
+.cc-toc-h5,
+.cc-toc-h6 {
+    font-size: .9em
+}
+
+.cc-toc-heading-number {
+    margin-right: .25em;
+    font-weight: 600
+}
+
+.cc-toc-side {
+    position: fixed;
+    top: var(--cc-toc-side-top, 0);
+    left: var(--cc-toc-side-left);
+    right: var(--cc-toc-side-right);
+    height: var(--cc-toc-side-height, auto);
+    background: #fff0;
+    width: auto;
+    min-width:200px;
+    max-width: 280px;
+    max-height: 100%;
+    overflow-y: auto;
+    z-index: 9999;
+    transform: var(--cc-toc-side-transform);
+    transition: transform 0.7s ease;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none
+}
+
+@media (max-width:769px){
+  .cc-toc-side{
+    max-width:100%;
+  }
+  .cc-toc-side.left{
+    left:0;
+  }
+  .cc-toc-side.right{
+    right:0;
+  }
+}
+.cc-toc-side .cc-toc {
+    margin-bottom: 0;
+    background: var(--cc-toc-side-bg)
+}
+
+.cc-toc-side:not(.collapsed) {
+    transform: translateX(0)
+}
+
+.cc-toc-side.collapsed {
+    transform: var(--cc-toc-side-transform)
+}
+
+.cc-toc-side a {
+    font-size: 14px
+}
+
+.cc-toc-side h3 a {
+    font-size: 13px
+}
+
+.cc-toc-side h4 a,
+.cc-toc-side h5 a {
+    font-size: 12px
+}
+
+.cc-toc-side-handle {
+  display: none;
+}
+
+.cc-toc-side-handle.is-visible {
+    position: fixed;
+    width: 40px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    box-shadow: 1px -5px 10px 5px rgb(0 0 0 / 10%);
+    background-color: #fff;
+    color: #111;
+    line-height: 1.4;
+    border-radius: 0 10px 10px 0;
+    z-index: 999999
+}
+
+
+.cc-toc-side-handle.left {
+    left: 0
+}
+
+.cc-toc-side-handle.right {
+    right: 0
+}
+
+.cc-toc-side-handle.top {
+    top: 35px
+}
+
+.cc-toc-side-handle.middle {
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.cc-toc-side-handle.bottom {
+    bottom: 35px
+}
+
+.cc-toc-side-handle button,
+.cc-toc-side-handle button:hover {
+    background: #fff0;
+    color: #333;
+    line-height: 1.2;
+    border: none
+}
+
+.cc-toc-side-handle svg {
+    width: 24px;
+    height: 24px;
+    stroke: #333
+}
+
+.cc-toc-list li {
+    position: relative;
+    list-style: none;
+    margin-top: 0 !important
+}
+
+
+.cc-toc-list li>div {
+    display: flex;
+    line-height: 200%;
+    align-items: start
+}
+
+.cc-toc-list .list-item:not(.null) {
+    margin-right: 1ch;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.8;
+    white-space: nowrap;
+    color: var(--cc-toc-item)
+}
+
+.cc-toc:not(.theme-default) .cc-toc-list a{
+  color:var(--cc-toc-link);
+}
+
+.cc-toc:not(.theme-default) .cc-toc-list a:hover{
+  color:var(--cc-toc-hover);
+} 
+
+.custom.number::after,
+.custom.decimal::after {
+    content: '.'
+}
+
+.custom.decimal-leading-zero::after {
+    content: '|';
+    font-size: small;
+    padding: 0 5px
+}
+
+.cc-toc li.active>div>a {
+    font-weight: 700
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+h2[id^="cc-toc-"],
+h3[id^="cc-toc-"],
+h4[id^="cc-toc-"],
+h5[id^="cc-toc-"],
+h6[id^="cc-toc-"] {
+    scroll-margin-top: 50px
+}
+
+.cc-toc.theme-white,
+.cc-toc.theme-light {
+    border-color: var(--cc-toc-border-color)
+}
+
+
+.cc-toc.theme-dark {
+    border-color: var(--cc-toc-bg)
+}
+
+.cc-toc.theme-dark .is-seen {
+    color: #d2d2da95
+}
+
+.cc-toc-inline .cc-toc.custom-color-content,
+.cc-toc-sidebar .cc-toc.custom-color-sidebar,
+.cc-toc-side .cc-toc.custom-color-side {
+    background-color: var(--cc-custom-bg_color);
+    border-color: var(--cc-custom_border_color);
+    border-width:var(--cc-custom-border-width);
+    border-left-width:var(--cc-custom-border-left-width);
+    border-right-width:var(--cc-custom-border-right-width);
+    box-shadow:var(--cc-custom-shadow);
+    border-radius:var(--cc-custom-border-radius);
+}
+
+.cc-toc-inline .cc-toc.custom-color-content .cc-toc-title-wrap,
+.cc-toc-sidebar .cc-toc.custom-color-sidebar .cc-toc-title-wrap,
+.cc-toc-side .cc-toc.custom-color-side .cc-toc-title-wrap,
+.cc-toc-inline .cc-toc.custom-color-content .cc-toc-title,
+.cc-toc-sidebar .cc-toc.custom-color-sidebar .cc-toc-title,
+.cc-toc-side .cc-toc.custom-color-side .cc-toc-title {
+    color: var(--cc-custom_title_color)
+}
+
+.cc-toc-inline .cc-toc.custom-color-content .cc-toc-toggle-btn,
+.cc-toc-sidebar .cc-toc.custom-color-sidebar .cc-toc-toggle-btn,
+.cc-toc-side .cc-toc.custom-color-side .cc-toc-toggle-btn {
+    color: var(--cc-custom_title_color, var(--cc-custom-link_color, inherit))
+}
+
+.cc-toc-inline .cc-toc.custom-color-content .cc-toc-list .list-item,
+.cc-toc-side .cc-toc.custom-color-side .cc-toc-list .list-item,
+.cc-toc-sidebar .cc-toc.custom-color-sidebar .cc-toc-list li .list-item {
+    color: var(--cc-custom_items_color)
+}
+
+.cc-toc-inline .cc-toc.custom-color-content a,
+.cc-toc-side .cc-toc.custom-color-side a,
+.cc-toc-sidebar .cc-toc.custom-color-sidebar a {
+    color: var(--cc-custom-link_color);
+    text-decoration-color: var(--cc-custom-link_color)
+}
+
+.cc-toc-inline .cc-toc.custom-color-content a:hover,
+.cc-toc-side .cc-toc.custom-color-side a:hover,
+.cc-toc-sidebar .cc-toc.custom-color-sidebar a:hover {
+    color: var(--cc-custom-hover_color);
+    text-decoration-color: var(--cc-custom-hover_color);
+    -moz-text-decoration-color: var(--cc-custom-hover_color)
+}
+
+.cc-toc .is-seen,
+.cc-toc-inline .cc-toc.custom-color-content .cc-toc-list .list-item.is-seen,
+.cc-toc-side .cc-toc.custom-color-side .cc-toc-list .list-item.is-seen,
+.cc-toc-sidebar .cc-toc.custom-color-sidebar .cc-toc-list li .list-item.is-seen,
+.cc-toc-inline .cc-toc.custom-color-content a.is-seen,
+.cc-toc-side .cc-toc.custom-color-side a.is-seen,
+.cc-toc-sidebar .cc-toc.custom-color-sidebar a.is-seen {
+    opacity: .8
+}
+
+.cc-toc-sidebar.fixed {
+    position: fixed;
+    top: 80px;
+    z-index: 100
+}
+
+.cc-toc-sidebar {
+    padding: 15px 0;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none
+}
+
+.cc-toc-sidebar .cc-toc {
+    padding: .5em 1em
+}
+
+.cc-toc-sidebar::-webkit-scrollbar {
+    display: none
+}
+
+.cc-toc-sidebar .cc-toc-title-wrap {
+    display: none
+}
