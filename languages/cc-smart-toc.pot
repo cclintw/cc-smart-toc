@@ -2,22 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Smart Table of Contents 1.0.0\n"
+"Project-Id-Version: CC Smart Table of Contents 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cc-smart-toc\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-02-27T10:06:16+00:00\n"
+"POT-Creation-Date: 2026-04-07T06:32:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cc-smart-toc\n"
 
 #. Plugin Name of the plugin
 #: cc-smart-toc.php
-#: includes/settings-page.php:142
-msgid "Smart Table of Contents"
+msgid "CC Smart Table of Contents"
 msgstr ""
 
 #. Description of the plugin
@@ -35,58 +34,62 @@ msgstr ""
 msgid "https://cclin.cc"
 msgstr ""
 
-#: cc-smart-toc.php:90
-msgid "CC TOC Settings"
+#: cc-smart-toc.php:121
+msgid "CC Smart TOC Settings"
 msgstr ""
 
-#: cc-smart-toc.php:91
-msgid "Smart TOC"
+#: cc-smart-toc.php:122
+msgid "CC Smart TOC"
 msgstr ""
 
-#: cc-smart-toc.php:1252
-#: includes/settings-page.php:539
-#: includes/settings-page.php:1184
+#: cc-smart-toc.php:1266
+#: includes/settings-page.php:538
+#: includes/settings-page.php:1183
 msgid "Table of Contents"
 msgstr ""
 
-#: cc-smart-toc.php:1255
-#: cc-smart-toc.php:1799
+#: cc-smart-toc.php:1269
+#: cc-smart-toc.php:1839
 msgid "Collapse table of contents"
 msgstr ""
 
-#: cc-smart-toc.php:1255
-#: cc-smart-toc.php:1798
+#: cc-smart-toc.php:1269
+#: cc-smart-toc.php:1838
 msgid "Expand table of contents"
 msgstr ""
 
-#: cc-smart-toc.php:1560
-#: cc-smart-toc.php:1801
+#: cc-smart-toc.php:1579
+#: cc-smart-toc.php:1841
 msgid "Show table of contents"
 msgstr ""
 
-#: cc-smart-toc.php:1674
+#: cc-smart-toc.php:1703
 msgid "Type to search taxonomies…"
 msgstr ""
 
-#: cc-smart-toc.php:1675
+#: cc-smart-toc.php:1704
 #: includes/settings-page.php:245
 msgid "Type to search posts…"
 msgstr ""
 
-#: cc-smart-toc.php:1800
+#: cc-smart-toc.php:1840
 msgid "Hide table of contents"
 msgstr ""
 
-#: cc-smart-toc.php:2040
+#: cc-smart-toc.php:2044
 msgid "Smart TOC (Sidebar)"
 msgstr ""
 
-#: cc-smart-toc.php:2041
+#: cc-smart-toc.php:2045
 msgid "Insert TOC into sidebar with fixed scroll threshold"
 msgstr ""
 
-#: cc-smart-toc.php:2109
+#: cc-smart-toc.php:2112
 msgid "This widget uses the global fixed threshold setting."
+msgstr ""
+
+#: includes/settings-page.php:142
+msgid "Smart Table of Contents"
 msgstr ""
 
 #: includes/settings-page.php:153
@@ -153,630 +156,617 @@ msgstr ""
 msgid "Display When"
 msgstr ""
 
-#: includes/settings-page.php:317
+#: includes/settings-page.php:316
 msgid "or more headings are present"
 msgstr ""
 
-#: includes/settings-page.php:324
+#: includes/settings-page.php:323
 msgid "Uninstall"
 msgstr ""
 
-#: includes/settings-page.php:334
+#: includes/settings-page.php:333
 msgid "Delete plugin settings when uninstalling this plugin"
 msgstr ""
 
-#: includes/settings-page.php:338
+#: includes/settings-page.php:337
 msgid "If enabled, all plugin options will be removed when you uninstall the plugin. If disabled, settings will be kept in the database."
 msgstr ""
 
-#: includes/settings-page.php:349
+#: includes/settings-page.php:348
 msgid "Display Position"
 msgstr ""
 
-#: includes/settings-page.php:358
+#: includes/settings-page.php:357
 msgid "Display In-Content TOC (Auto Insert)"
 msgstr ""
 
-#: includes/settings-page.php:370
+#: includes/settings-page.php:369
 msgid "Position in Content"
 msgstr ""
 
-#: includes/settings-page.php:374
+#: includes/settings-page.php:373
 msgid "Top of content"
 msgstr ""
 
-#: includes/settings-page.php:377
+#: includes/settings-page.php:376
 msgid "Before first heading"
 msgstr ""
 
-#: includes/settings-page.php:380
+#: includes/settings-page.php:379
 msgid "After first paragraph"
 msgstr ""
 
-#: includes/settings-page.php:385
+#: includes/settings-page.php:384
 msgid "Initial display settings"
 msgstr ""
 
-#: includes/settings-page.php:390
+#: includes/settings-page.php:389
 msgid "Expanded"
 msgstr ""
 
-#: includes/settings-page.php:396
+#: includes/settings-page.php:395
 msgid "Collapsed"
 msgstr ""
 
-#: includes/settings-page.php:403
+#: includes/settings-page.php:402
 msgid "Display Floating Side TOC (Fixed)"
 msgstr ""
 
-#: includes/settings-page.php:415
+#: includes/settings-page.php:414
 msgid "TOC Display Position"
 msgstr ""
 
-#: includes/settings-page.php:419
+#: includes/settings-page.php:418
 msgid "Left"
 msgstr ""
 
-#: includes/settings-page.php:424
+#: includes/settings-page.php:423
 msgid "Right"
 msgstr ""
 
-#: includes/settings-page.php:428
+#: includes/settings-page.php:427
 msgid "TOC Toggle Position"
 msgstr ""
 
-#: includes/settings-page.php:432
+#: includes/settings-page.php:431
 msgid "Top"
 msgstr ""
 
-#: includes/settings-page.php:437
+#: includes/settings-page.php:436
 msgid "Middle"
 msgstr ""
 
-#: includes/settings-page.php:442
+#: includes/settings-page.php:441
 msgid "Bottom"
 msgstr ""
 
-#: includes/settings-page.php:449
+#: includes/settings-page.php:448
 msgid "TOC Top Offset"
 msgstr ""
 
-#: includes/settings-page.php:456
-#: includes/settings-page.php:467
+#: includes/settings-page.php:455
+#: includes/settings-page.php:466
+#: includes/settings-page.php:500
 msgid "px"
 msgstr ""
 
-#: includes/settings-page.php:460
+#: includes/settings-page.php:459
 msgid "TOC Side Offset"
 msgstr ""
 
-#: includes/settings-page.php:477
+#: includes/settings-page.php:476
 msgid "Click to close the table of contents on desktop"
 msgstr ""
 
-#: includes/settings-page.php:492
+#: includes/settings-page.php:491
 msgid "Display in Widgets"
 msgstr ""
 
-#: includes/settings-page.php:497
+#: includes/settings-page.php:496
 msgid "Fix TOC Position After Scrolling"
 msgstr ""
 
-#: includes/settings-page.php:505
+#: includes/settings-page.php:504
 msgid "When the user scrolls down to this vertical offset (in pixels), the sidebar widget TOC will become fixed to the top of the screen. You may adjust this value to avoid overlapping with a sticky header or navigation bar."
 msgstr ""
 
-#: includes/settings-page.php:508
+#: includes/settings-page.php:507
 msgid "Go to Appearance -> Widgets and add this plugin to your desired sidebar."
 msgstr ""
 
-#: includes/settings-page.php:524
+#: includes/settings-page.php:523
 msgid "Title and List Style"
 msgstr ""
 
-#: includes/settings-page.php:525
+#: includes/settings-page.php:524
 msgid "Configure the lists or numbering style and title for the table of contents."
 msgstr ""
 
-#: includes/settings-page.php:534
+#: includes/settings-page.php:533
 msgid "Table of Contents Title"
 msgstr ""
 
-#: includes/settings-page.php:546
+#: includes/settings-page.php:545
 msgid "Default Counter Style"
 msgstr ""
 
-#: includes/settings-page.php:552
-#: includes/settings-page.php:778
+#: includes/settings-page.php:551
+#: includes/settings-page.php:777
 msgid "Basic"
 msgstr ""
 
-#: includes/settings-page.php:553
-#: includes/settings-page.php:667
-#: includes/settings-page.php:688
-#: includes/settings-page.php:706
-#: includes/settings-page.php:722
-#: includes/settings-page.php:753
-#: includes/settings-page.php:1077
+#: includes/settings-page.php:552
+#: includes/settings-page.php:666
+#: includes/settings-page.php:687
+#: includes/settings-page.php:705
+#: includes/settings-page.php:721
+#: includes/settings-page.php:752
+#: includes/settings-page.php:1076
 msgid "None"
 msgstr ""
 
-#: includes/settings-page.php:555
-#: includes/settings-page.php:677
-#: includes/settings-page.php:696
-#: includes/settings-page.php:713
-#: includes/settings-page.php:724
+#: includes/settings-page.php:554
+#: includes/settings-page.php:676
+#: includes/settings-page.php:695
+#: includes/settings-page.php:712
+#: includes/settings-page.php:723
 msgid "Disc"
 msgstr ""
 
-#: includes/settings-page.php:557
-#: includes/settings-page.php:709
+#: includes/settings-page.php:556
+#: includes/settings-page.php:708
 msgid "Circle"
 msgstr ""
 
-#: includes/settings-page.php:559
+#: includes/settings-page.php:558
 msgid "Square"
 msgstr ""
 
-#: includes/settings-page.php:561
+#: includes/settings-page.php:560
 msgid "Hyphen"
 msgstr ""
 
-#: includes/settings-page.php:563
-#: includes/settings-page.php:674
-#: includes/settings-page.php:694
+#: includes/settings-page.php:562
+#: includes/settings-page.php:673
+#: includes/settings-page.php:693
 msgid "Bullet"
 msgstr ""
 
-#: includes/settings-page.php:565
+#: includes/settings-page.php:564
 msgid "Dot"
 msgstr ""
 
-#: includes/settings-page.php:567
+#: includes/settings-page.php:566
 msgid "Arrow"
 msgstr ""
 
-#: includes/settings-page.php:569
+#: includes/settings-page.php:568
 msgid "Double Arrow"
 msgstr ""
 
-#: includes/settings-page.php:571
+#: includes/settings-page.php:570
 msgid "Medium Arrow"
 msgstr ""
 
-#: includes/settings-page.php:577
+#: includes/settings-page.php:576
 msgid "Numbered"
 msgstr ""
 
-#: includes/settings-page.php:578
-#: includes/settings-page.php:669
-#: includes/settings-page.php:690
+#: includes/settings-page.php:577
+#: includes/settings-page.php:668
+#: includes/settings-page.php:689
 msgid "Number"
 msgstr ""
 
-#: includes/settings-page.php:582
+#: includes/settings-page.php:581
 msgid "Decimal Leading Zero"
 msgstr ""
 
-#: includes/settings-page.php:586
+#: includes/settings-page.php:585
 msgid "Decimal"
 msgstr ""
 
-#: includes/settings-page.php:590
+#: includes/settings-page.php:589
 msgid "Upper Roman"
 msgstr ""
 
-#: includes/settings-page.php:594
+#: includes/settings-page.php:593
 msgid "Lower Roman"
 msgstr ""
 
-#: includes/settings-page.php:598
+#: includes/settings-page.php:597
 msgid "Upper Alpha"
 msgstr ""
 
-#: includes/settings-page.php:602
+#: includes/settings-page.php:601
 msgid "Lower Alpha"
 msgstr ""
 
-#: includes/settings-page.php:606
+#: includes/settings-page.php:605
 msgid "CJK Informal"
 msgstr ""
 
-#: includes/settings-page.php:610
+#: includes/settings-page.php:609
 msgid "CJK Formal"
 msgstr ""
 
-#: includes/settings-page.php:614
+#: includes/settings-page.php:613
 msgid "APA Chinese"
 msgstr ""
 
-#: includes/settings-page.php:618
+#: includes/settings-page.php:617
 msgid "APA English"
 msgstr ""
 
-#: includes/settings-page.php:624
+#: includes/settings-page.php:623
 msgid "Mixed"
 msgstr ""
 
-#: includes/settings-page.php:651
+#: includes/settings-page.php:650
 msgid "Custom Counter Style"
 msgstr ""
 
-#: includes/settings-page.php:659
+#: includes/settings-page.php:658
 msgid "Enable custom mode (overrides all preset styles above)"
 msgstr ""
 
-#: includes/settings-page.php:665
+#: includes/settings-page.php:664
 msgid "H2 Style:"
 msgstr ""
 
-#: includes/settings-page.php:671
-#: includes/settings-page.php:692
+#: includes/settings-page.php:670
+#: includes/settings-page.php:691
 msgid "Zero Number"
 msgstr ""
 
-#: includes/settings-page.php:679
-#: includes/settings-page.php:698
-#: includes/settings-page.php:715
-#: includes/settings-page.php:726
+#: includes/settings-page.php:678
+#: includes/settings-page.php:697
+#: includes/settings-page.php:714
+#: includes/settings-page.php:725
 msgid "Dash"
 msgstr ""
 
-#: includes/settings-page.php:686
+#: includes/settings-page.php:685
 msgid "H3 Style:"
 msgstr ""
 
-#: includes/settings-page.php:704
+#: includes/settings-page.php:703
 msgid "H4 Style:"
 msgstr ""
 
-#: includes/settings-page.php:711
-#: includes/settings-page.php:728
+#: includes/settings-page.php:710
+#: includes/settings-page.php:727
 msgid "Chevron"
 msgstr ""
 
-#: includes/settings-page.php:720
+#: includes/settings-page.php:719
 msgid "H5 Style:"
 msgstr ""
 
-#: includes/settings-page.php:740
+#: includes/settings-page.php:739
 msgid "Appearance & Colors"
 msgstr ""
 
-#: includes/settings-page.php:748
+#: includes/settings-page.php:747
 msgid "Frame Style"
 msgstr ""
 
-#: includes/settings-page.php:754
+#: includes/settings-page.php:753
 msgid "Thin"
 msgstr ""
 
-#: includes/settings-page.php:755
+#: includes/settings-page.php:754
 msgid "Thick"
 msgstr ""
 
-#: includes/settings-page.php:756
+#: includes/settings-page.php:755
 msgid "Top & Bottom"
 msgstr ""
 
-#: includes/settings-page.php:757
-#: includes/settings-page.php:1081
+#: includes/settings-page.php:756
+#: includes/settings-page.php:1080
 msgid "Shadow"
 msgstr ""
 
-#: includes/settings-page.php:771
+#: includes/settings-page.php:770
 msgid "Theme Color"
 msgstr ""
 
-#: includes/settings-page.php:781
+#: includes/settings-page.php:780
 msgid "Default (Theme)"
 msgstr ""
 
-#: includes/settings-page.php:785
+#: includes/settings-page.php:784
 msgid "Transparent"
 msgstr ""
 
-#: includes/settings-page.php:789
-#: includes/settings-page.php:934
+#: includes/settings-page.php:788
+#: includes/settings-page.php:933
 msgid "White"
 msgstr ""
 
-#: includes/settings-page.php:793
-#: includes/settings-page.php:935
+#: includes/settings-page.php:792
+#: includes/settings-page.php:934
 msgid "Light"
 msgstr ""
 
-#: includes/settings-page.php:798
-#: includes/settings-page.php:936
+#: includes/settings-page.php:797
+#: includes/settings-page.php:935
 msgid "Dark"
 msgstr ""
 
-#: includes/settings-page.php:806
+#: includes/settings-page.php:805
 msgid "Reading Mode"
 msgstr ""
 
-#: includes/settings-page.php:809
+#: includes/settings-page.php:808
 msgid "Misty Harbor Blue"
 msgstr ""
 
-#: includes/settings-page.php:813
+#: includes/settings-page.php:812
 msgid "Pine Smoke Green"
 msgstr ""
 
-#: includes/settings-page.php:817
+#: includes/settings-page.php:816
 msgid "Aged Paper Umber"
 msgstr ""
 
-#: includes/settings-page.php:821
+#: includes/settings-page.php:820
 msgid "Ink Maroon"
 msgstr ""
 
-#: includes/settings-page.php:825
+#: includes/settings-page.php:824
 msgid "Nightbook Purple"
 msgstr ""
 
-#: includes/settings-page.php:832
+#: includes/settings-page.php:831
 msgid "Block Mode"
 msgstr ""
 
-#: includes/settings-page.php:835
+#: includes/settings-page.php:834
 msgid "Misty Harbor Blue (Block)"
 msgstr ""
 
-#: includes/settings-page.php:839
+#: includes/settings-page.php:838
 msgid "Pine Smoke Green (Block)"
 msgstr ""
 
-#: includes/settings-page.php:843
+#: includes/settings-page.php:842
 msgid "Aged Paper Umber (Block)"
 msgstr ""
 
-#: includes/settings-page.php:847
+#: includes/settings-page.php:846
 msgid "Ink Maroon (Block)"
 msgstr ""
 
-#: includes/settings-page.php:851
+#: includes/settings-page.php:850
 msgid "Nightbook Purple (Block)"
 msgstr ""
 
-#: includes/settings-page.php:858
+#: includes/settings-page.php:857
 msgid "Highlight Mode"
 msgstr ""
 
-#: includes/settings-page.php:861
+#: includes/settings-page.php:860
 msgid "Pink × Cyan"
 msgstr ""
 
-#: includes/settings-page.php:865
+#: includes/settings-page.php:864
 msgid "Indigo × Amber"
 msgstr ""
 
-#: includes/settings-page.php:869
+#: includes/settings-page.php:868
 msgid "Purple × Teal"
 msgstr ""
 
-#: includes/settings-page.php:873
+#: includes/settings-page.php:872
 msgid "Red × Mint"
 msgstr ""
 
-#: includes/settings-page.php:878
+#: includes/settings-page.php:877
 msgid "Navy × Lime"
 msgstr ""
 
-#: includes/settings-page.php:932
+#: includes/settings-page.php:931
 msgid "Theme"
 msgstr ""
 
-#: includes/settings-page.php:933
+#: includes/settings-page.php:932
 msgid "Clear"
 msgstr ""
 
-#: includes/settings-page.php:938
+#: includes/settings-page.php:937
 msgid "Calm"
 msgstr ""
 
-#: includes/settings-page.php:939
+#: includes/settings-page.php:938
 msgid "Pine"
 msgstr ""
 
-#: includes/settings-page.php:940
+#: includes/settings-page.php:939
 msgid "Aged"
 msgstr ""
 
-#: includes/settings-page.php:941
+#: includes/settings-page.php:940
 msgid "Ink"
 msgstr ""
 
-#: includes/settings-page.php:942
+#: includes/settings-page.php:941
 msgid "Night"
 msgstr ""
 
-#: includes/settings-page.php:944
+#: includes/settings-page.php:943
 msgid "Mist"
 msgstr ""
 
-#: includes/settings-page.php:945
+#: includes/settings-page.php:944
 msgid "Moss"
 msgstr ""
 
-#: includes/settings-page.php:946
+#: includes/settings-page.php:945
 msgid "Page"
 msgstr ""
 
-#: includes/settings-page.php:947
+#: includes/settings-page.php:946
 msgid "Wine"
 msgstr ""
 
-#: includes/settings-page.php:948
+#: includes/settings-page.php:947
 msgid "Star"
 msgstr ""
 
-#: includes/settings-page.php:951
+#: includes/settings-page.php:950
 msgid "Neon"
 msgstr ""
 
-#: includes/settings-page.php:952
+#: includes/settings-page.php:951
 msgid "Epic"
 msgstr ""
 
-#: includes/settings-page.php:953
+#: includes/settings-page.php:952
 msgid "Nova"
 msgstr ""
 
-#: includes/settings-page.php:954
+#: includes/settings-page.php:953
 msgid "Pulse"
 msgstr ""
 
-#: includes/settings-page.php:955
+#: includes/settings-page.php:954
 msgid "Quest"
 msgstr ""
 
-#: includes/settings-page.php:1046
+#: includes/settings-page.php:1045
 msgid "Custom Appearance & Colors"
 msgstr ""
 
-#: includes/settings-page.php:1058
+#: includes/settings-page.php:1057
 msgid "Title Color"
 msgstr ""
 
-#: includes/settings-page.php:1059
+#: includes/settings-page.php:1058
 msgid "Link Color"
 msgstr ""
 
-#: includes/settings-page.php:1060
+#: includes/settings-page.php:1059
 msgid "Background Color"
 msgstr ""
 
-#: includes/settings-page.php:1061
+#: includes/settings-page.php:1060
 msgid "Border Color"
 msgstr ""
 
-#: includes/settings-page.php:1062
+#: includes/settings-page.php:1061
 msgid "Hover Color"
 msgstr ""
 
-#: includes/settings-page.php:1063
+#: includes/settings-page.php:1062
 msgid "Items Color"
 msgstr ""
 
-#: includes/settings-page.php:1078
+#: includes/settings-page.php:1077
 msgid "Thin Border"
 msgstr ""
 
-#: includes/settings-page.php:1079
+#: includes/settings-page.php:1078
 msgid "Thick Border"
 msgstr ""
 
-#: includes/settings-page.php:1080
+#: includes/settings-page.php:1079
 msgid "Top & Bottom Border"
 msgstr ""
 
-#: includes/settings-page.php:1089
+#: includes/settings-page.php:1088
 msgid "Border Style"
 msgstr ""
 
-#: includes/settings-page.php:1128
+#: includes/settings-page.php:1127
 msgid "(Blank means transparent)"
 msgstr ""
 
-#: includes/settings-page.php:1140
+#: includes/settings-page.php:1139
 msgid "Apply \"Custom Frame & Colors\" to:"
 msgstr ""
 
-#: includes/settings-page.php:1145
+#: includes/settings-page.php:1144
 msgid "In-content TOC (Auto Insert)"
 msgstr ""
 
-#: includes/settings-page.php:1146
+#: includes/settings-page.php:1145
 msgid "Floating Side TOC (Fixed)"
 msgstr ""
 
-#: includes/settings-page.php:1147
+#: includes/settings-page.php:1146
 msgid "Sidebar Widget"
 msgstr ""
 
-#: includes/settings-page.php:1195
+#: includes/settings-page.php:1194
 msgid "Heading Level 1-1"
 msgstr ""
 
-#: includes/settings-page.php:1201
+#: includes/settings-page.php:1200
 msgid "Heading Level 1-2"
 msgstr ""
 
-#: includes/settings-page.php:1206
+#: includes/settings-page.php:1205
 msgid "Heading Level 2-2-1"
 msgstr ""
 
-#: includes/settings-page.php:1212
-#: includes/settings-page.php:1252
+#: includes/settings-page.php:1211
+#: includes/settings-page.php:1251
 msgid "Heading Level 3-1-1"
 msgstr ""
 
-#: includes/settings-page.php:1218
-#: includes/settings-page.php:1257
+#: includes/settings-page.php:1217
+#: includes/settings-page.php:1256
 msgid "Heading Level 3-1-2"
 msgstr ""
 
-#: includes/settings-page.php:1224
+#: includes/settings-page.php:1223
 msgid "Heading Level 2-2-2"
 msgstr ""
 
-#: includes/settings-page.php:1230
+#: includes/settings-page.php:1229
 msgid "Heading Level 3-2-1"
 msgstr ""
 
-#: includes/settings-page.php:1236
+#: includes/settings-page.php:1235
 msgid "Heading Level 2-2-3"
 msgstr ""
 
-#: includes/settings-page.php:1241
+#: includes/settings-page.php:1240
 msgid "Heading Level 1-3"
 msgstr ""
 
-#: includes/settings-page.php:1246
+#: includes/settings-page.php:1245
 msgid "Heading Level 2-3-1"
 msgstr ""
 
-#: includes/settings-page.php:1263
+#: includes/settings-page.php:1262
 msgid "Heading Level 1-4"
 msgstr ""
 
-#: includes/settings-page.php:1269
+#: includes/settings-page.php:1268
 msgid "Border disabled for this theme."
 msgstr ""
 
-#: includes/settings-page.php:1280
-#: includes/settings-page.php:1287
-msgid "Custom CSS"
-msgstr ""
-
-#: includes/settings-page.php:1292
-msgid ""
-".cc-toc { }\n"
-".cc-toc ul li { }"
-msgstr ""
-
-#: includes/settings-page.php:1297
-msgid "Custom CSS will be applied to the TOC frontend output only."
-msgstr ""
-
-#: includes/settings-page.php:1306
+#: includes/settings-page.php:1279
 msgid "Shortcode & Block Editor"
 msgstr ""
 
-#: includes/settings-page.php:1315
+#: includes/settings-page.php:1288
 msgid "Shortcode"
 msgstr ""
 
-#: includes/settings-page.php:1322
+#. translators: %s: shortcode example, e.g. [cc_toc]
+#: includes/settings-page.php:1296
 #, php-format
-msgid "Shortcode usage example: %s. Use the shortcode to insert the table of contents anywhere in a post. In code, use add_shortcode(\"cc_toc\")."
+msgid "Shortcode usage example: %s. Use the shortcode to insert the table of contents anywhere in a post. In code, use add_shortcode(\"ccstoc_toc\")."
 msgstr ""
 
-#: includes/settings-page.php:1333
+#: includes/settings-page.php:1307
 msgid "Block Editor"
 msgstr ""
 
-#: includes/settings-page.php:1336
-msgid "In the block editor, you can insert Smart TOC anywhere in a post."
+#: includes/settings-page.php:1310
+msgid "In the block editor, you can insert CC Smart TOC anywhere in a post."
 msgstr ""

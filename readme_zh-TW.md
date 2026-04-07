@@ -11,7 +11,7 @@
 | 最低需求 | WordPress 5.8 |
 | 測試版本 | WordPress 6.9 |
 | PHP 需求 | 7.4 |
-| 穩定版本 | 1.0.0 |
+| 穩定版本 | 1.0.1 |
 | 授權 | GPLv2 或更新版本 |
 | 授權網址 | https://www.gnu.org/licenses/gpl-2.0.html |
 
@@ -48,6 +48,12 @@ Smart Table of Contents 是一款專為文章結構整理與讀者導覽所設�
 4. 依需求調整設定
 
 ## 更新紀錄
+
+
+### 1.0.1
+- Remove Custom CSS feature
+- Improve security compliance
+- Minor code cleanup
 
 ### 1.0.0
 

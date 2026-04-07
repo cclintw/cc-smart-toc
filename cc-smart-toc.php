@@ -1,8 +1,8 @@
 <?php
 /*
- * Plugin Name: Smart Table of Contents
+ * Plugin Name: CC Smart Table of Contents
  * Description: A powerful and flexible Table of Contents plugin: supports H2–H6 extraction, numbering, scrollspy, and multiple display positions.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Chance Lin
  * Text Domain: cc-smart-toc
  * Domain Path: /languages
@@ -15,21 +15,63 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('CC_TOC_PATH', plugin_dir_path(__FILE__));
-define('CC_TOC_URL', plugin_dir_url(__FILE__));
+define('CCSTOC_PATH', plugin_dir_path(__FILE__));
+define('CCSTOC_URL', plugin_dir_url(__FILE__));
 
 
 /**
  * Global cache for TOC + processed content（a-5：以 post ID 當 key）
  */
-global $cc_smart_toc_cache;
-$cc_smart_toc_cache = [];
+global $ccstoc_cache;
+$ccstoc_cache = [];
 
 /**
- * Main Class: CC_Smart_TOC
+ * Main Class: CCSTOC
  */
-class CC_Smart_TOC
+class CCSTOC_Main
 {
+  public function get_toc_allowed_html()
+    {
+        $allowed = wp_kses_allowed_html('post');
+
+       $allowed['span'] = [
+    'class' => true,
+    'role' => true,
+    'tabindex' => true,
+    'aria-expanded' => true,
+    'aria-label' => true,
+    'onclick' => true,
+    'data-target' => true,
+];
+
+$allowed['svg'] = [
+    'xmlns' => true,
+    'width' => true,
+    'height' => true,
+    'viewBox' => true,
+    'fill' => true,
+    'stroke' => true,
+    'stroke-width' => true,
+    'stroke-linecap' => true,
+    'stroke-linejoin' => true,
+    'class' => true,
+    'aria-hidden' => true,
+    'role' => true,
+    'focusable' => true,
+];
+
+$allowed['path'] = [
+    'd' => true,
+    'fill' => true,
+    'stroke' => true,
+    'stroke-width' => true,
+    'stroke-linecap' => true,
+    'stroke-linejoin' => true,
+];
+
+        return $allowed;
+    }
+
     public function __construct()
     {
        
@@ -44,7 +86,7 @@ class CC_Smart_TOC
         add_action('wp_footer', [$this, 'left_output']);
 
         /** 5. Shortcode */
-        add_shortcode('cc_toc', [$this, 'shortcode']);
+        add_shortcode('ccstoc_toc', [$this, 'shortcode']);
 
 
         /** 6. admin CSS + JS */
@@ -52,8 +94,6 @@ class CC_Smart_TOC
 
         /** 7. Frontend CSS + JS */
         add_action('wp_enqueue_scripts', [$this, 'enqueue_assets'], 9997);
-        add_action('wp_head', [$this, 'output_custom_vars'], 9998);
-        add_action('wp_head', [$this, 'output_custom_css'], 9999);
 
 
         /** 8. Gutenberg Block */
@@ -62,11 +102,11 @@ class CC_Smart_TOC
 
 
         /** 9. exclude terms / posts */
-        add_action('wp_ajax_cc_toc_search_terms', [$this, 'ajax_search_terms']);
-        add_action('wp_ajax_cc_toc_search_posts', [$this, 'ajax_search_posts']);
+        add_action('wp_ajax_ccstoc_search_terms', [$this, 'ajax_search_terms']);
+        add_action('wp_ajax_ccstoc_search_posts', [$this, 'ajax_search_posts']);
 
         add_action('widgets_init', function () {
-            register_widget('CC_Smart_TOC_Widget');
+            register_widget('CCSTOC_Widget');
         });
 
     }
@@ -78,10 +118,10 @@ class CC_Smart_TOC
     public function add_admin_menu()
     {
         add_options_page(
-            __('CC TOC Settings', 'cc-smart-toc'),
-            __('Smart TOC', 'cc-smart-toc'),
+            __('CC Smart TOC Settings', 'cc-smart-toc'),
+            __('CC Smart TOC', 'cc-smart-toc'),
             'manage_options',
-            'cc-toc',
+            'ccstoc',
             [$this, 'render_settings_page']
         );
     }
@@ -212,31 +252,31 @@ class CC_Smart_TOC
          * register_setting（ type + sanitize_callback + default）
          */
 
-        register_setting('cc_toc_settings', 'cc_toc_positions', [
+        register_setting('ccstoc_settings', 'ccstoc_positions', [
             'type'              => 'array',
             'sanitize_callback' => $sanitize_positions,
             'default'           => ['top'],
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_auto_insert', [
+        register_setting('ccstoc_settings', 'ccstoc_auto_insert', [
             'type'              => 'integer',
             'sanitize_callback' => $bool01,
             'default'           => 1,
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_post_types', [
+        register_setting('ccstoc_settings', 'ccstoc_post_types', [
             'type'              => 'array',
             'sanitize_callback' => $sanitize_post_types,
             'default'           => ['post'],
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_numbering', [
+        register_setting('ccstoc_settings', 'ccstoc_numbering', [
             'type'              => 'integer',
             'sanitize_callback' => $bool01,
             'default'           => 1,
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_auto_insert_mode', [
+        register_setting('ccstoc_settings', 'ccstoc_auto_insert_mode', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) use ($enum) {
                 return $enum($v, ['top', 'before_first_heading', 'after_first_paragraph'], 'top');
@@ -245,7 +285,7 @@ class CC_Smart_TOC
         ]);
 
 
-        register_setting('cc_toc_settings', 'cc_toc_scrollspy_offset', [
+        register_setting('ccstoc_settings', 'ccstoc_scrollspy_offset', [
             'type'              => 'integer',
             'sanitize_callback' => function ($v) use ($int_range) {
                 return $int_range($v, 0, 2000, 100);
@@ -253,7 +293,7 @@ class CC_Smart_TOC
             'default'           => 100,
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_scrollspy_offset_side', [
+        register_setting('ccstoc_settings', 'ccstoc_scrollspy_offset_side', [
             'type'              => 'integer',
             'sanitize_callback' => function ($v) use ($int_range) {
                 return $int_range($v, 0, 50, 20);
@@ -261,7 +301,7 @@ class CC_Smart_TOC
             'default'           => 20,
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_side_position', [
+        register_setting('ccstoc_settings', 'ccstoc_side_position', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) use ($enum) {
                 return $enum($v, ['left', 'right'], 'left');
@@ -269,14 +309,14 @@ class CC_Smart_TOC
             'default'           => 'left',
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_close_on_click_desktop', [
+        register_setting('ccstoc_settings', 'ccstoc_close_on_click_desktop', [
             'type'              => 'integer',
             'sanitize_callback' => $bool01,
             'default'           => 0,
         ]);
 
 
-        register_setting('cc_toc_settings', 'cc_toc_handle_align', [
+        register_setting('ccstoc_settings', 'ccstoc_handle_align', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) use ($enum) {
                 return $enum($v, ['top', 'middle', 'bottom'], 'middle');
@@ -284,7 +324,7 @@ class CC_Smart_TOC
             'default'           => 'middle',
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_min_headings', [
+        register_setting('ccstoc_settings', 'ccstoc_min_headings', [
             'type'              => 'integer',
             'sanitize_callback' => function ($v) use ($int_range) {
                 return $int_range($v, 0, 999, 1);
@@ -292,13 +332,13 @@ class CC_Smart_TOC
             'default'           => 1,
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_delete_data_on_uninstall', [
+        register_setting('ccstoc_settings', 'ccstoc_delete_data_on_uninstall', [
           'type' => 'integer',
           'sanitize_callback' => 'absint',
           'default' => 1,
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_title_label', [
+        register_setting('ccstoc_settings', 'ccstoc_title_label', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) {
                 return sanitize_text_field(wp_unslash($v));
@@ -306,7 +346,7 @@ class CC_Smart_TOC
             'default'           => '',
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_default_state', [
+        register_setting('ccstoc_settings', 'ccstoc_default_state', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) use ($enum) {
                 return $enum($v, ['open', 'closed'], 'open');
@@ -314,7 +354,7 @@ class CC_Smart_TOC
             'default'           => 'open',
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_numbering_style', [
+        register_setting('ccstoc_settings', 'ccstoc_numbering_style', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) {
                 $v = is_string($v) ? sanitize_key($v) : '';
@@ -333,7 +373,7 @@ class CC_Smart_TOC
             'default'           => 'none',
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_max_level', [
+        register_setting('ccstoc_settings', 'ccstoc_max_level', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) use ($enum) {
                 return $enum($v, ['h2','h3','h4','h5','h6'], 'h3');
@@ -341,63 +381,46 @@ class CC_Smart_TOC
             'default'           => 'h3',
         ]);
 
-
-        register_setting('cc_toc_settings', 'cc_toc_custom_css', [
-            'type'              => 'string',
-            'sanitize_callback' => function ($v) {
-                $css = is_string($v) ? (string) wp_unslash($v) : '';
-                $css = wp_strip_all_tags($css);
-
-                // basic hardening against common CSS injection vectors
-                $css = preg_replace('~expression\s*\(~i', '', $css);
-                $css = preg_replace('~url\s*\(\s*([\'"])?\s*javascript:~i', 'url(', $css);
-                $css = preg_replace('~@import\s+~i', '', $css);
-
-                return trim($css);
-            },
-            'default'           => '',
-        ]);
-
-        register_setting('cc_toc_settings', 'cc_toc_exclude_terms', [
+        register_setting('ccstoc_settings', 'ccstoc_exclude_terms', [
             'type'              => 'array',
             'sanitize_callback' => $sanitize_exclude_terms,
             'default'           => [],
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_exclude_posts', [
+        register_setting('ccstoc_settings', 'ccstoc_exclude_posts', [
             'type'              => 'array',
             'sanitize_callback' => $sanitize_exclude_posts,
             'default'           => [],
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_custom_mode', [
+        register_setting('ccstoc_settings', 'ccstoc_custom_mode', [
             'type'              => 'integer',
             'sanitize_callback' => $bool01,
             'default'           => 0,
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_custom_h2', [
+        register_setting('ccstoc_settings', 'ccstoc_custom_h2', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) { return sanitize_text_field(wp_unslash($v)); },
             'default'           => '',
         ]);
-        register_setting('cc_toc_settings', 'cc_toc_custom_h3', [
+        register_setting('ccstoc_settings', 'ccstoc_custom_h3', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) { return sanitize_text_field(wp_unslash($v)); },
             'default'           => '',
         ]);
-        register_setting('cc_toc_settings', 'cc_toc_custom_h4', [
+        register_setting('ccstoc_settings', 'ccstoc_custom_h4', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) { return sanitize_text_field(wp_unslash($v)); },
             'default'           => '',
         ]);
-        register_setting('cc_toc_settings', 'cc_toc_custom_h5', [
+        register_setting('ccstoc_settings', 'ccstoc_custom_h5', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) { return sanitize_text_field(wp_unslash($v)); },
             'default'           => '',
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_frame_style', [
+        register_setting('ccstoc_settings', 'ccstoc_frame_style', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) use ($enum) {
                 return $enum($v, ['none','thin','medium','tb','shadow'], 'thin');
@@ -405,7 +428,7 @@ class CC_Smart_TOC
             'default'           => 'thin',
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_theme_color', [
+        register_setting('ccstoc_settings', 'ccstoc_theme_color', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) {
                 return is_string($v) ? sanitize_key($v) : 'default';
@@ -413,19 +436,19 @@ class CC_Smart_TOC
             'default'           => 'default',
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_custom_apply', [
+        register_setting('ccstoc_settings', 'ccstoc_custom_apply', [
             'type'              => 'array',
             'sanitize_callback' => $sanitize_custom_apply,
             'default'           => [],
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_custom_colors', [
+        register_setting('ccstoc_settings', 'ccstoc_custom_colors', [
             'type'              => 'array',
             'sanitize_callback' => $sanitize_custom_colors,
             'default'           => [],
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_custom_frame_style', [
+        register_setting('ccstoc_settings', 'ccstoc_custom_frame_style', [
             'type'              => 'string',
             'sanitize_callback' => function ($v) use ($enum) {
                 return $enum($v, ['none','thin','medium','tb','shadow'], 'thin');
@@ -433,7 +456,7 @@ class CC_Smart_TOC
             'default'           => 'thin',
         ]);
 
-        register_setting('cc_toc_settings', 'cc_toc_fix_threshold', [
+        register_setting('ccstoc_settings', 'ccstoc_fix_threshold', [
             'type'              => 'integer',
             'sanitize_callback' => function ($v) use ($int_range) {
                 return $int_range($v, 0, 2000, 80);
@@ -444,12 +467,12 @@ class CC_Smart_TOC
 
     public function load_admin_page()
     {
-        require_once CC_TOC_PATH . 'includes/settings-page.php';
+        require_once CCSTOC_PATH . 'includes/settings-page.php';
     }
 
     public function render_settings_page()
     {
-        cc_toc_settings_page();
+        ccstoc_settings_page();
     }
 
 
@@ -462,7 +485,7 @@ class CC_Smart_TOC
             wp_send_json_error(['message' => 'forbidden'], 403);
         }
 
-        check_ajax_referer('cc_smart_toc_admin', 'nonce');
+        check_ajax_referer('ccstoc_admin', 'nonce');
 
         $q = isset($_REQUEST['q'])
             ? sanitize_text_field(wp_unslash($_REQUEST['q']))
@@ -528,7 +551,7 @@ class CC_Smart_TOC
     --------------------------------------------------------------*/
     public function is_excluded_by_terms($post_id)
     {
-        $exclude = (array) get_option('cc_toc_exclude_terms', []);
+        $exclude = (array) get_option('ccstoc_exclude_terms', []);
         if (!$post_id || empty($exclude)) {
             return false;
         }
@@ -573,7 +596,7 @@ class CC_Smart_TOC
             wp_send_json_error(['message' => 'forbidden'], 403);
         }
 
-        check_ajax_referer('cc_smart_toc_admin', 'nonce');
+        check_ajax_referer('ccstoc_admin', 'nonce');
 
         $q = isset($_REQUEST['q']) ? sanitize_text_field(wp_unslash($_REQUEST['q'])) : '';
         $q = trim($q);
@@ -614,7 +637,7 @@ class CC_Smart_TOC
 
     public function is_excluded_by_posts($post_id)
     {
-        $exclude = (array) get_option('cc_toc_exclude_posts', []);
+        $exclude = (array) get_option('ccstoc_exclude_posts', []);
         if (!$post_id || empty($exclude)) {
             return false;
         }
@@ -636,7 +659,7 @@ class CC_Smart_TOC
         /** ------------------------------------
          * 1. Load options
          * ------------------------------------ */
-        $max_level = get_option('cc_toc_max_level', 'h4');
+        $max_level = get_option('ccstoc_max_level', 'h4');
 
         $levels = ['h2'];
         switch ($max_level) {
@@ -662,12 +685,12 @@ class CC_Smart_TOC
                 break;
         }
 
-        $toc_label       = get_option('cc_toc_title_label', '');
-        $default_state   = get_option('cc_toc_default_state', 'open');
-        $min_headings    = (int) get_option('cc_toc_min_headings', 1);
-        $style           = get_option('cc_toc_numbering_style', 'none');
+        $toc_label       = get_option('ccstoc_title_label', '');
+        $default_state   = get_option('ccstoc_default_state', 'open');
+        $min_headings    = (int) get_option('ccstoc_min_headings', 1);
+        $style           = get_option('ccstoc_numbering_style', 'none');
 
-        if (get_option('cc_toc_custom_mode') == 1) {
+        if (get_option('ccstoc_custom_mode') == 1) {
             $style = 'custom';
         }
 
@@ -716,7 +739,7 @@ class CC_Smart_TOC
             }
 
             // Determine base id
-            $base_id = ($existing_id !== '') ? $existing_id : ('cc-toc-' . $index);
+            $base_id = ($existing_id !== '') ? $existing_id : ('ccstoc-' . $index);
 
             // Ensure uniqueness
             $id = $base_id;
@@ -778,10 +801,10 @@ class CC_Smart_TOC
         $prefix_map = [
         /** Custom (user-defined per level) */
         'custom' => [
-            get_option('cc_toc_custom_h2', ''),   // LEVEL 1 → H2
-            get_option('cc_toc_custom_h3', ''),   // LEVEL 2 → H3
-            get_option('cc_toc_custom_h4', ''),   // LEVEL 3 → H4
-            get_option('cc_toc_custom_h5', ''),   // LEVEL 4 → H4
+            get_option('ccstoc_custom_h2', ''),   // LEVEL 1 → H2
+            get_option('ccstoc_custom_h3', ''),   // LEVEL 2 → H3
+            get_option('ccstoc_custom_h4', ''),   // LEVEL 3 → H4
+            get_option('ccstoc_custom_h5', ''),   // LEVEL 4 → H4
             ''                                    // H6 none numbering
         ],
 
@@ -1040,7 +1063,7 @@ class CC_Smart_TOC
             );
 
             // 6) Custom: allow users to define general tokens, such as "1.", "•", "(%1)"
-            if ($lvl <= 2 && get_option('cc_toc_numbering_style') === 'custom') {
+            if ($lvl <= 2 && get_option('ccstoc_numbering_style') === 'custom') {
                 $out = str_replace(
                     ['%n','%N'],
                     [$cnt[$lvl], strtoupper($cnt[$lvl])],
@@ -1057,40 +1080,40 @@ class CC_Smart_TOC
         $open_class = ($default_state === 'open') ? 'open' : '';
 
 
-        $frame_style   = get_option('cc_toc_frame_style', 'thin');
-        $theme         = get_option('cc_toc_theme_color', 'color');
+        $frame_style   = get_option('ccstoc_frame_style', 'thin');
+        $theme         = get_option('ccstoc_theme_color', 'color');
 
         /**
          * Define all CSS vars that may be used first (always ensure they have values).
          * Later, frame/theme/custom settings will override them as needed.
          */
         $css_vars = [
-            '--cc-toc-border-style' => 'solid',
-            '--cc-toc-shadow'       => 'none',
+            '--ccstoc-border-style' => 'solid',
+            '--ccstoc-shadow'       => 'none',
         ];
 
 
         /* frame → border width / shadow / tb */
         switch ($frame_style) {
             case 'none':
-                $css_vars['--cc-toc-border-width'] = '0';
+                $css_vars['--ccstoc-border-width'] = '0';
                 break;
 
             case 'medium':
-                $css_vars['--cc-toc-border-width'] = 'medium';
+                $css_vars['--ccstoc-border-width'] = 'medium';
                 break;
 
             case 'tb':
-                $css_vars['--cc-toc-border-width'] = 'medium';
-                $css_vars['--cc-toc-border-tb']    = '1';
+                $css_vars['--ccstoc-border-width'] = 'medium';
+                $css_vars['--ccstoc-border-tb']    = '1';
                 break;
 
             case 'shadow':
-                $css_vars['--cc-toc-shadow']       = '0 6px 20px rgba(0,0,0,.12)';
+                $css_vars['--ccstoc-shadow']       = '0 6px 20px rgba(0,0,0,.12)';
                 break;
 
             case 'thin':
-                $css_vars['--cc-toc-border-width'] = 'thin';
+                $css_vars['--ccstoc-border-width'] = 'thin';
                 // no break
             default:
                 break;
@@ -1100,7 +1123,7 @@ class CC_Smart_TOC
          * Read the theme key selected by the user in the admin settings.
          * Example: white / dark / block-aged-paper-umber / dual-pink-cyan ...
          */
-        $theme = get_option('cc_toc_theme_color', 'default');
+        $theme = get_option('ccstoc_theme_color', 'default');
 
 
         /**
@@ -1156,12 +1179,12 @@ class CC_Smart_TOC
             $decoded = json_decode($themes_json, true);
 
             $css_vars_map = [
-              0 => '--cc-toc-title',
-              1 => '--cc-toc-border-color',
-              2 => '--cc-toc-bg',
-              3 => '--cc-toc-link',
-              4 => '--cc-toc-hover',
-              5 => '--cc-toc-item',
+              0 => '--ccstoc-title',
+              1 => '--ccstoc-border-color',
+              2 => '--ccstoc-bg',
+              3 => '--ccstoc-link',
+              4 => '--ccstoc-hover',
+              5 => '--ccstoc-item',
             ];
 
             $theme_presets = [];
@@ -1210,10 +1233,10 @@ class CC_Smart_TOC
             }
         }
         //}
-        $css_vars['--cc-toc-side-bg'] =
-        empty($css_vars['--cc-toc-bg']) || $css_vars['--cc-toc-bg'] === 'transparent'
+        $css_vars['--ccstoc-side-bg'] =
+        empty($css_vars['--ccstoc-bg']) || $css_vars['--ccstoc-bg'] === 'transparent'
         ? '#fff'
-        : $css_vars['--cc-toc-bg'];
+        : $css_vars['--ccstoc-bg'];
 
 
 
@@ -1226,7 +1249,7 @@ class CC_Smart_TOC
         $frame_class = 'frame-' . $frame_style;
         $theme_class = 'theme-' . $theme;
 
-        $apply  = (array) get_option('cc_toc_custom_apply', []);
+        $apply  = (array) get_option('ccstoc_custom_apply', []);
         $apply_classes = [];
         foreach ((array) $apply as $pos) {
             $pos = sanitize_key((string) $pos);
@@ -1237,19 +1260,19 @@ class CC_Smart_TOC
         $apply_class = implode(' ', array_unique($apply_classes));
 
 
-        $toc = '<div class="cc-toc ' . esc_attr($frame_class . ' ' . $theme_class) .  ' ' . esc_attr($apply_class) . '" style="' . esc_attr($style_attr) . '">';
+        $toc = '<div class="ccstoc ' . esc_attr($frame_class . ' ' . $theme_class) .  ' ' . esc_attr($apply_class) . '" style="' . esc_attr($style_attr) . '">';
 
-        $toc .= '<div class="cc-toc-title-wrap"><span class="cc-toc-title">'
+        $toc .= '<div class="ccstoc-title-wrap"><span class="ccstoc-title">'
                 . esc_html($toc_label ?: __('Table of Contents', 'cc-smart-toc'))
                 . '</span>';
         $is_open = !empty($open_class);
-        $toc .= '<span class="cc-toc-toggle-btn" role="button" tabindex="0" aria-expanded="' . ($is_open ? 'true' : 'false') . '" aria-label="' . esc_attr($is_open ? __('Collapse table of contents', 'cc-smart-toc') : __('Expand table of contents', 'cc-smart-toc')) . '" onclick="cc_toggle_toc_single(this)">';
+        $toc .= '<span class="ccstoc-toggle-btn" role="button" tabindex="0" aria-expanded="' . ($is_open ? 'true' : 'false') . '" aria-label="' . esc_attr($is_open ? __('Collapse table of contents', 'cc-smart-toc') : __('Expand table of contents', 'cc-smart-toc')) . '" onclick="cc_toggle_toc_single(this)">';
 
         $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11 6h9" /><path d="M11 12h9" /><path d="M12 18h8" /><path d="M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4" /><path d="M6 10v-6l-2 2" /></svg>';
 
         $toc .= $svg;
         $toc .= '</span></div>';
-        $toc .= '<ul class="cc-toc-list toc-style-' . $style . ' ' . esc_attr($open_class) . '" aria-hidden="' . ($is_open ? 'false' : 'true') . '">';
+        $toc .= '<ul class="ccstoc-list toc-style-' . $style . ' ' . esc_attr($open_class) . '" aria-hidden="' . ($is_open ? 'false' : 'true') . '">';
 
 
         // === Dynamic base level: if there is no H2, treat H3 as level 1; if only H4 exists, treat H4 as level 1 ===
@@ -1305,13 +1328,13 @@ class CC_Smart_TOC
             if ($style === 'custom') {
 
                 if ($lvl === 0) {
-                    $tpl = get_option('cc_toc_custom_h2', '');
+                    $tpl = get_option('ccstoc_custom_h2', '');
                 } elseif ($lvl === 1) {
-                    $tpl = get_option('cc_toc_custom_h3', '');
+                    $tpl = get_option('ccstoc_custom_h3', '');
                 } elseif ($lvl === 2) {
-                    $tpl = get_option('cc_toc_custom_h4', '');
+                    $tpl = get_option('ccstoc_custom_h4', '');
                 } elseif ($lvl === 3) {
-                    $tpl = get_option('cc_toc_custom_h5', '');
+                    $tpl = get_option('ccstoc_custom_h5', '');
                 } else {
                     $tpl = '';
                 }
@@ -1354,7 +1377,7 @@ class CC_Smart_TOC
             /** Nesting rules (fix: do not close </li> before the first item) */
             if ($cur_level > $prev_level) {
                 for ($i = $prev_level; $i < $cur_level; $i++) {
-                    $toc .= '<ul class="cc-toc-sub cc-toc-level-'.$i.'">';
+                    $toc .= '<ul class="ccstoc-sub ccstoc-level-'.$i.'">';
                 }
             } elseif ($cur_level < $prev_level) {
                 for ($i = $cur_level; $i < $prev_level; $i++) {
@@ -1373,9 +1396,9 @@ class CC_Smart_TOC
             /** Output LI with data-prefix */
             // Attribute version: convert &nbsp; to real spaces to prevent literal "&nbsp;" text in data-prefix
 
-            $toc .= '<li class="cc-toc-' . esc_attr($item['tag']) . '" data-prefix="' . esc_attr($prefix_attr) . '">'
+            $toc .= '<li class="ccstoc-' . esc_attr($item['tag']) . '" data-prefix="' . esc_attr($prefix_attr) . '">'
                 . '<div><span class="list-item ' . esc_attr($style . $custom_class) . '" data-target="' . esc_attr($item['id']) . '">' . wp_kses_post($prefix) . '</span>'
-                . '<a href="#' . esc_attr($item['id']) . '" data-prefix="' . esc_attr($tpl) . '" data-cc-toc-target="' . esc_attr($item['id']) . '">'
+                . '<a href="#' . esc_attr($item['id']) . '" data-prefix="' . esc_attr($tpl) . '" data-ccstoc-target="' . esc_attr($item['id']) . '">'
                 . esc_html($item['text']) . '</a></div>';
 
             $has_li = true;
@@ -1414,19 +1437,19 @@ class CC_Smart_TOC
             return $content;
         }
 
-        $enabled = (array) get_option('cc_toc_post_types', ['post']);
+        $enabled = (array) get_option('ccstoc_post_types', ['post']);
         if (!in_array(get_post_type(), $enabled, true)) {
             return $content;
         }
 
         /** read the updated insertion position setting */
-        $insert_mode = get_option('cc_toc_auto_insert_mode', 'top');
+        $insert_mode = get_option('ccstoc_auto_insert_mode', 'top');
 
         /** Keep legacy settings to avoid breaking existing users */
-        $auto      = (int) get_option('cc_toc_auto_insert', 1);
-        $positions = (array) get_option('cc_toc_positions', ['top']);
+        $auto      = (int) get_option('ccstoc_auto_insert', 1);
+        $positions = (array) get_option('ccstoc_positions', ['top']);
 
-        global $cc_smart_toc_cache;
+        global $ccstoc_cache;
 
         $pid = (int) get_the_ID();
 
@@ -1436,14 +1459,20 @@ class CC_Smart_TOC
             return $content;
         }
 
-        $cc_smart_toc_cache[$pid] = [
-            'toc'     => $toc,
-            'content' => $processed,
+        $safe_toc = wp_kses($toc, $this->get_toc_allowed_html());
+        $safe_processed = wp_kses_post($processed);
+
+
+        $ccstoc_cache[$pid] = [
+            'toc'     => $safe_toc,
+            'content' => $safe_processed,
         ];
 
+
+        
         /** If inline display is not enabled, skip processing */
         if (!in_array('top', $positions, true)) {
-            return $processed;
+            return $safe_processed;
         }
 
         /** Insert TOC at different positions based on insert mode */
@@ -1452,22 +1481,22 @@ class CC_Smart_TOC
             case 'before_first_heading':
                 return preg_replace(
                     '/<(h[1-6]\b[^>]*)>/i',
-                    '<div class="cc-toc-inline">'.$toc.'</div><$1>',
-                    $processed,
+                    '<div class="ccstoc-inline">'.$safe_toc.'</div><$1>',
+                    $safe_processed,
                     1
                 );
 
             case 'after_first_paragraph':
                 return preg_replace(
                     '/<\/p>/i',
-                    '</p><div class="cc-toc-inline">'.$toc.'</div>',
-                    $processed,
+                    '</p><div class="ccstoc-inline">'.$safe_toc.'</div>',
+                    $safe_processed,
                     1
                 );
 
             case 'top':
             default:
-                return '<div class="cc-toc-inline">'.$toc.'</div>' . $processed;
+                return '<div class="ccstoc-inline">'.$safe_toc.'</div>' . $safe_processed;
         }
     }
     /*--------------------------------------------------------------
@@ -1479,7 +1508,7 @@ class CC_Smart_TOC
             return;
         }
 
-        $positions = (array) get_option('cc_toc_positions', ['top']);
+        $positions = (array) get_option('ccstoc_positions', ['top']);
         if (!in_array('left', $positions, true)) {
             return;
         }
@@ -1489,15 +1518,11 @@ class CC_Smart_TOC
             return;
         }
 
-        $enabled = (array) get_option('cc_toc_post_types', ['post']);
+        $enabled = (array) get_option('ccstoc_post_types', ['post']);
         if (!in_array(get_post_type(), $enabled, true)) {
             return;
         }
 
-        // ★ Exclude terms: if matched, do not output the left-side TOC
-        if ($this->is_excluded_by_terms(get_the_ID())) {
-            return;
-        }
 
         $post_id = (int) get_the_ID();
         if ($post_id <= 0) {
@@ -1508,32 +1533,33 @@ class CC_Smart_TOC
             return;
         }
 
-        global $cc_smart_toc_cache;
+        global $ccstoc_cache;
 
-        if (!empty($cc_smart_toc_cache[$post_id]['toc'])) {
-            $offset = intval(get_option('cc_toc_scrollspy_offset', 100));
+        if (!empty($ccstoc_cache[$post_id]['toc'])) {
+            $offset = intval(get_option('ccstoc_scrollspy_offset', 100));
             $top = $offset;
             $offset = ($offset <= 50) ? $offset * 2 : $offset + 50;
 
-            $offset_side = min(intval(get_option('cc_toc_scrollspy_offset_side', 20)), 50);
+            $offset_side = min(intval(get_option('ccstoc_scrollspy_offset_side', 20)), 50);
 
-            $cc_toc_side_position = get_option('cc_toc_side_position', 'left');
+            $ccstoc_side_position = get_option('ccstoc_side_position', 'left');
 
-            if ($cc_toc_side_position == 'right') {
-                $side_position = '--cc-toc-side-right:';
+            if ($ccstoc_side_position == 'right') {
+                $side_position = '--ccstoc-side-right:';
                 $transform = 'translateX(500px)';
             } else {
-                $side_position = '--cc-toc-side-left:';
+                $side_position = '--ccstoc-side-left:';
                 $transform = 'translateX(-500px)';
             }
 
-          echo '<div class="cc-toc-side cc-toc-scrollspy collapsed ' . esc_attr($cc_toc_side_position) . '" style="' . esc_attr($side_position . $offset_side . 'px;--cc-toc-side-top:' . $top . 'px;--cc-toc-side-height:calc(100vh - ' . $offset . 'px);--cc-toc-side-transform:' . $transform) . '">'
-              . $cc_smart_toc_cache[ $post_id ]['toc']
-              . '</div>';
+       
+          echo '<div id="ccstoc-side" class="ccstoc-side ccstoc-scrollspy collapsed ' . esc_attr($ccstoc_side_position) . '" style="' . esc_attr($side_position . $offset_side . 'px;--ccstoc-side-top:' . $top . 'px;--ccstoc-side-height:calc(100vh - ' . $offset . 'px);--ccstoc-side-transform:' . $transform) . '">'
+    . wp_kses($ccstoc_cache[$post_id]['toc'], $this->get_toc_allowed_html())
+    . '</div>';
 
 
-            $handle_align = get_option('cc_toc_handle_align', 'middle');
-            $toggle_class = $cc_toc_side_position;
+            $handle_align = get_option('ccstoc_handle_align', 'middle');
+            $toggle_class = $ccstoc_side_position;
 
             switch ($handle_align) {
                 case 'bottom':
@@ -1547,10 +1573,10 @@ class CC_Smart_TOC
                     break;
             }
             ?>
-        <div class="cc-toc-side-handle <?php echo esc_attr($toggle_class); ?>">
+        <div class="ccstoc-side-handle <?php echo esc_attr($toggle_class); ?>">
 
 
-<button type="button" class="cc-toc-side-handle-btn" aria-label="<?php echo esc_attr(__('Show table of contents', 'cc-smart-toc')); ?>" aria-controls="cc-toc-side">
+<button type="button" class="ccstoc-side-handle-btn" aria-label="<?php echo esc_attr(__('Show table of contents', 'cc-smart-toc')); ?>" aria-controls="ccstoc-side">
       
            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11 6h9" /><path d="M11 12h9" /><path d="M12 18h8" /><path d="M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4" /><path d="M6 10v-6l-2 2" /></svg>
         </button>
@@ -1566,7 +1592,7 @@ class CC_Smart_TOC
     --------------------------------------------------------------*/
     public function shortcode($atts = array(), $content = null, $tag = '')
     {
-        global $cc_smart_toc_cache;
+        global $ccstoc_cache;
 
         if (!is_singular()) {
             return '';
@@ -1586,7 +1612,7 @@ class CC_Smart_TOC
         }
 
         // post type limit
-        $enabled = (array) get_option('cc_toc_post_types', array('post'));
+        $enabled = (array) get_option('ccstoc_post_types', array('post'));
         if (!in_array(get_post_type($post_id), $enabled, true)) {
             return '';
         }
@@ -1600,21 +1626,31 @@ class CC_Smart_TOC
         }
 
         // Cache by post ID
-        if (empty($cc_smart_toc_cache[$post_id]['toc'])) {
+        if (empty($ccstoc_cache[$post_id]['toc'])) {
             list($toc, $processed) = $this->generate($post->post_content);
-            $cc_smart_toc_cache[$post_id] = array(
-                'toc'     => $toc,
-                'content' => $processed,
+
+            if (empty($toc)) {
+                return '';
+            }
+
+            $safe_toc = wp_kses($toc, $this->get_toc_allowed_html());
+            $safe_processed = wp_kses_post($processed);
+     
+            $ccstoc_cache[$post_id] = array(
+                'toc'     => $safe_toc,
+                'content' => $safe_processed,
             );
+
         }
 
-        if (empty($cc_smart_toc_cache[$post_id]['toc'])) {
+        if (empty($ccstoc_cache[$post_id]['toc'])) {
             return '';
         }
 
-        $wrap_class = $is_in_content ? 'cc-toc-inline' : 'cc-toc-sidebar';
+        $wrap_class = $is_in_content ? 'ccstoc-inline' : 'ccstoc-sidebar';
 
-        return '<div class="' . esc_attr($wrap_class) . ' cc-toc-shortcode">' . $cc_smart_toc_cache[$post_id]['toc'] . '</div>';
+        return '<div class="' . esc_attr($wrap_class) . ' ccstoc-shortcode">' . wp_kses($ccstoc_cache[$post_id]['toc'], $this->get_toc_allowed_html()) . '</div>';
+        
     }
 
     /*--------------------------------------------------------------
@@ -1623,46 +1659,46 @@ class CC_Smart_TOC
     public function admin_assets($hook_suffix)
     {
         // Load only on this plugin's settings page (avoid loading across the entire admin area)
-        if ($hook_suffix !== 'settings_page_cc-toc') {
+        if ($hook_suffix !== 'settings_page_ccstoc') {
             return;
         }
 
         wp_enqueue_style(
-            'cc-smart-toc-admin',
-            CC_TOC_URL . 'assets/css/cc-toc-admin.css',
+            'ccstoc-admin',
+            CCSTOC_URL . 'assets/css/ccstoc-admin.css',
             [],
             '3.0'
         );
 
         wp_enqueue_script(
-            'cc-smart-toc-select2',
-            CC_TOC_URL . 'assets/vendor/select2/select2.min.js',
+            'ccstoc-select2',
+            CCSTOC_URL . 'assets/vendor/select2/select2.min.js',
             ['jquery'],
             '4.0.13',
             true
         );
 
         wp_enqueue_style(
-            'cc-smart-toc-select2',
-            CC_TOC_URL . 'assets/vendor/select2/select2.min.css',
+            'ccstoc-select2',
+            CCSTOC_URL . 'assets/vendor/select2/select2.min.css',
             [],
             '4.0.13'
         );
 
 
         wp_enqueue_script(
-            'cc-smart-toc-admin-js',
-            CC_TOC_URL . 'assets/js/admin.js',
-            ['jquery', 'cc-smart-toc-select2'],
+            'ccstoc-admin-js',
+            CCSTOC_URL . 'assets/js/admin.js',
+            ['jquery', 'ccstoc-select2'],
             '3.0',
             true
         );
 
 
 
-        wp_localize_script('cc-smart-toc-admin-js', 'CCSmartTOCAdmin', [
+        wp_localize_script('ccstoc-admin-js', 'CCSTOCAdmin', [
             'ajaxurl' => admin_url('admin-ajax.php'),
-            'nonce'   => wp_create_nonce('cc_smart_toc_admin'),
+            'nonce'   => wp_create_nonce('ccstoc_admin'),
             'i18n'    => [
                 'placeholder_tax' => __('Type to search taxonomies…', 'cc-smart-toc'),
                 'placeholder_posts' => __('Type to search posts…', 'cc-smart-toc'),
@@ -1697,7 +1733,7 @@ class CC_Smart_TOC
         }
 
         // post type limit
-        $enabled = (array) get_option('cc_toc_post_types', ['post']);
+        $enabled = (array) get_option('ccstoc_post_types', ['post']);
         if (!in_array(get_post_type($post_id), $enabled, true)) {
             return false;
         }
@@ -1708,7 +1744,7 @@ class CC_Smart_TOC
         }
 
         // Determine whether the TOC might be displayed (position, shortcode, or block)
-        $positions = (array) get_option('cc_toc_positions', ['top']);
+        $positions = (array) get_option('ccstoc_positions', ['top']);
         if (in_array('top', $positions, true) || in_array('left', $positions, true)) {
             return true;
         }
@@ -1723,7 +1759,7 @@ class CC_Smart_TOC
             return false;
         }
 
-        if (has_shortcode($content, 'cc_toc') || has_block('cc-smart-toc/toc', $content)) {
+        if (has_shortcode($content, 'ccstoc_toc') || has_block('ccstoc/toc', $content)) {
             return true;
         }
 
@@ -1732,13 +1768,13 @@ class CC_Smart_TOC
 
     private function ensure_toc_cache($post_id)
     {
-        global $cc_smart_toc_cache;
+        global $ccstoc_cache;
 
         if (!$this->is_toc_candidate($post_id)) {
             return false;
         }
 
-        if (!empty($cc_smart_toc_cache[$post_id]['toc'])) {
+        if (!empty($ccstoc_cache[$post_id]['toc'])) {
             return true;
         }
 
@@ -1749,12 +1785,12 @@ class CC_Smart_TOC
 
         list($toc, $processed) = $this->generate((string) $post->post_content);
 
-        $cc_smart_toc_cache[$post_id] = [
-            'toc'     => $toc,
-            'content' => $processed,
+        $ccstoc_cache[$post_id] = [
+            'toc'     => wp_kses($toc, $this->get_toc_allowed_html()),
+            'content' => wp_kses_post($processed),
         ];
 
-        return !empty($toc);
+        return !empty($ccstoc_cache[$post_id]['toc']);
     }
 
     /*--------------------------------------------------------------
@@ -1773,21 +1809,32 @@ class CC_Smart_TOC
         }
 
         wp_enqueue_style(
-            'cc-smart-toc',
-            CC_TOC_URL . 'assets/css/cc-toc.css',
+            'ccstoc',
+            CCSTOC_URL . 'assets/css/ccstoc.css',
             [],
             '3.0'
         );
 
+
+        $custom_vars_css = $this->output_custom_vars();
+        if ($custom_vars_css !== '') {
+            wp_add_inline_style('ccstoc', $custom_vars_css);
+        }
+
+        $top = absint(get_option('ccstoc_fix_threshold', 180));
+        $sidebar_css = '.ccstoc-sidebar.fixed{top:' . $top . 'px !important;}.ccstoc-sidebar{overflow:auto;}';
+        wp_add_inline_style('ccstoc', $sidebar_css);
+
+
         wp_enqueue_script(
-            'cc-smart-toc-js',
-            CC_TOC_URL . 'assets/js/cc-toc.js',
+            'ccstoc-js',
+            CCSTOC_URL . 'assets/js/ccstoc.js',
             [],
             '3.0',
             true
         );
 
-        wp_localize_script('cc-smart-toc-js', 'CC_SMART_TOC_I18N', [
+        wp_localize_script('ccstoc-js', 'CCSTOC_I18N', [
             'expandToc'   => __('Expand table of contents', 'cc-smart-toc'),
             'collapseToc' => __('Collapse table of contents', 'cc-smart-toc'),
             'hideToc'     => __('Hide table of contents', 'cc-smart-toc'),
@@ -1796,10 +1843,10 @@ class CC_Smart_TOC
 
 
         wp_localize_script(
-            'cc-smart-toc-js',
-            'CC_TOC_CLOSE_DESKTOP',
+            'ccstoc-js',
+            'CCSTOC_CLOSE_DESKTOP',
             [
-                'enabled' => (bool) get_option('cc_toc_close_on_click_desktop', false),
+                'enabled' => (bool) get_option('ccstoc_close_on_click_desktop', false),
             ]
         );
 
@@ -1807,110 +1854,69 @@ class CC_Smart_TOC
 
     }
 
-
-    /* output custom frame and color css */
-    public function output_custom_vars()
-    {
-
-        $post_id = $this->get_post_id_for_toc();
-        if (!$post_id) {
-            return;
-        }
-
-        if (!$this->ensure_toc_cache($post_id)) {
-            return;
-        }
-
-
-        $custom_colors = (array) get_option('cc_toc_custom_colors', []);
-        $custom_frame_style = get_option('cc_toc_custom_frame_style', 'thin');
-
-        $norm = function ($v, $fallback) {
-            $v = is_string($v) ? trim($v) : '';
-            if ($v === '' || $v === null) {
-                return $fallback;
-            }
-            if ($v === 'transparent' || $v === 'inherit') {
-                return $v;
-            }
-            // Accept only hex colors; otherwise, fall back to the default value
-            $hex = sanitize_hex_color($v);
-            return $hex ? $hex : $fallback;
-        };
-
-        // Default: bg_color is transparent; all other colors default to inherit
-        $vars = [
-            '--cc-custom-bg_color'      => $norm($custom_colors['bg_color'] ?? '', 'transparent'),
-            '--cc-custom_title_color'   => $norm($custom_colors['title_color'] ?? '', 'inherit'),
-            '--cc-custom_items_color'   => $norm($custom_colors['items_color'] ?? '', 'inherit'),
-            '--cc-custom_border_color'  => $norm($custom_colors['border_color'] ?? '', 'transparent'),
-            '--cc-custom-link_color'    => $norm($custom_colors['link_color'] ?? '', 'inherit'),
-            '--cc-custom-hover_color'   => $norm($custom_colors['hover_color'] ?? '', 'inherit'),
-            '--cc-custom-visited_color' => $norm($custom_colors['visited_color'] ?? '', 'inherit'),
-            '--cc-custom-text_color'    => $norm($custom_colors['text_color'] ?? '', 'inherit'),
-        ];
-
-
-        $vars['--cc-custom-shadow'] = 'none';
-        $vars['--cc-custom-border-width'] = '0';
-        $vars['--cc-custom-border-left-width'] = '0';
-        $vars['--cc-custom-border-right-width'] = '0';
-        $vars['--cc-custom-border-radius'] = '8px';
-
-
-        if ($custom_frame_style == 'shadow') {
-            $vars['--cc-custom-shadow'] = '0 6px 20px rgba(0,0,0,.12)';
-        } elseif ($custom_frame_style == 'tb') {
-            $vars['--cc-custom-border-width'] = 'medium';
-            $vars['--cc-custom-border-radius'] = '0';
-        } elseif ($custom_frame_style == 'none') {
-
-        } else {
-            $vars['--cc-custom-border-width'] = $custom_frame_style;
-            $vars['--cc-custom-border-left-width'] = $custom_frame_style;
-            $vars['--cc-custom-border-right-width'] = $custom_frame_style;
-        }
-
-
-        $css = '';
-        foreach ($vars as $k => $v) {
-            // Here, the value can only be: transparent / inherit / #xxxxxx
-            $css .= $k . ':' . $v . ';';
-        }
-
-        // Always output (use CSS classes to control which TOC instances apply which variables)
-        echo '<style id="cc-toc-custom-vars">:root{' . esc_html(wp_strip_all_tags($css)) . '}</style>';
+public function output_custom_vars()
+{
+    $post_id = $this->get_post_id_for_toc();
+    if (!$post_id) {
+        return '';
     }
 
-
-    /* output custom css */
-    public function output_custom_css()
-    {
-
-
-        $post_id = $this->get_post_id_for_toc();
-        if (!$post_id) {
-            return;
-        }
-
-        if (!$this->ensure_toc_cache($post_id)) {
-            return;
-        }
-
-
-        $css = trim((string) get_option('cc_toc_custom_css', ''));
-        if ($css) {
-            echo '<style id="cc-smart-toc-custom-css">' . esc_html(wp_strip_all_tags($css)) . '</style>';
-        }
-
-
-
-        $top = (int) get_option('cc_toc_fix_threshold', 180);
-        $height = $top + 50;
-        $top = absint($top);
-        echo '<style>.cc-toc-sidebar.fixed{top:' . esc_html($top) . 'px !important;}.cc-toc-sidebar{overflow:auto;}</style>';
-
+    if (!$this->ensure_toc_cache($post_id)) {
+        return '';
     }
+
+    $custom_colors = (array) get_option('ccstoc_custom_colors', []);
+    $custom_frame_style = get_option('ccstoc_custom_frame_style', 'thin');
+
+    $norm = function ($v, $fallback) {
+        $v = is_string($v) ? trim($v) : '';
+        if ($v === '' || $v === null) {
+            return $fallback;
+        }
+        if ($v === 'transparent' || $v === 'inherit') {
+            return $v;
+        }
+        $hex = sanitize_hex_color($v);
+        return $hex ? $hex : $fallback;
+    };
+
+    $vars = [
+        '--cc-custom-bg_color'      => $norm($custom_colors['bg_color'] ?? '', 'transparent'),
+        '--cc-custom_title_color'   => $norm($custom_colors['title_color'] ?? '', 'inherit'),
+        '--cc-custom_items_color'   => $norm($custom_colors['items_color'] ?? '', 'inherit'),
+        '--cc-custom_border_color'  => $norm($custom_colors['border_color'] ?? '', 'transparent'),
+        '--cc-custom-link_color'    => $norm($custom_colors['link_color'] ?? '', 'inherit'),
+        '--cc-custom-hover_color'   => $norm($custom_colors['hover_color'] ?? '', 'inherit'),
+        '--cc-custom-visited_color' => $norm($custom_colors['visited_color'] ?? '', 'inherit'),
+        '--cc-custom-text_color'    => $norm($custom_colors['text_color'] ?? '', 'inherit'),
+    ];
+
+    $vars['--cc-custom-shadow'] = 'none';
+    $vars['--cc-custom-border-width'] = '0';
+    $vars['--cc-custom-border-left-width'] = '0';
+    $vars['--cc-custom-border-right-width'] = '0';
+    $vars['--cc-custom-border-radius'] = '8px';
+
+    if ($custom_frame_style === 'shadow') {
+        $vars['--cc-custom-shadow'] = '0 6px 20px rgba(0,0,0,.12)';
+    } elseif ($custom_frame_style === 'tb') {
+        $vars['--cc-custom-border-width'] = 'medium';
+        $vars['--cc-custom-border-radius'] = '0';
+    } elseif ($custom_frame_style !== 'none') {
+        $vars['--cc-custom-border-width'] = $custom_frame_style;
+        $vars['--cc-custom-border-left-width'] = $custom_frame_style;
+        $vars['--cc-custom-border-right-width'] = $custom_frame_style;
+    }
+
+    $css = ':root{';
+    foreach ($vars as $k => $v) {
+        $css .= $k . ':' . $v . ';';
+    }
+    $css .= '}';
+
+    return $css;
+}
+
 
     /*--------------------------------------------------------------
         8. Gutenberg Block
@@ -1921,7 +1927,7 @@ class CC_Smart_TOC
             return;
         }
 
-        register_block_type('cc-smart-toc/toc', [
+        register_block_type('ccstoc/toc', [
             'render_callback' => [$this, 'block_render']
         ]);
     }
@@ -1931,7 +1937,7 @@ class CC_Smart_TOC
             return '';
         }
 
-        global $post, $cc_smart_toc_cache;
+        global $post, $ccstoc_cache;
 
         if (!$post) {
             return '';
@@ -1940,7 +1946,7 @@ class CC_Smart_TOC
         $post_id = (int) $post->ID;
 
         // Post type restriction (do not display if not enabled)
-        $enabled = (array) get_option('cc_toc_post_types', ['post']);
+        $enabled = (array) get_option('ccstoc_post_types', ['post']);
         if (!in_array(get_post_type($post_id), $enabled, true)) {
             return '';
         }
@@ -1955,26 +1961,33 @@ class CC_Smart_TOC
 
         $pid = $post_id;
 
-        if (empty($cc_smart_toc_cache[$pid]['toc'])) {
+        if (empty($ccstoc_cache[$pid]['toc'])) {
             list($toc, $processed) = $this->generate($post->post_content);
-            $cc_smart_toc_cache[$pid] = [
-                'toc'     => $toc,
-                'content' => $processed,
+
+            if (empty($toc)) {
+                return '';
+            }
+
+            $safe_toc = wp_kses($toc, $this->get_toc_allowed_html());
+            $safe_processed = wp_kses_post($processed);
+
+            $ccstoc_cache[$pid] = [
+                'toc'     => $safe_toc,
+                'content' => $safe_processed,
             ];
         }
 
-        if (empty($cc_smart_toc_cache[$pid]['toc'])) {
+        if (empty($ccstoc_cache[$pid]['toc'])) {
             return '';
         }
 
-        $wrap_class = $is_in_content ? 'cc-toc-inline' : 'cc-toc-sidebar';
-
-        return '<div class="' . esc_attr($wrap_class) . ' cc-toc-block">' . $cc_smart_toc_cache[$pid]['toc'] . '</div>';
+        $wrap_class = $is_in_content ? 'ccstoc-inline' : 'ccstoc-sidebar';
+return '<div class="' . esc_attr($wrap_class) . ' ccstoc-block">' . wp_kses($ccstoc_cache[$pid]['toc'], $this->get_toc_allowed_html()) . '</div>';
     }
 
     public function block_editor_assets()
     {
-        $handle = 'cc-smart-toc-block';
+        $handle = 'ccstoc-block';
 
         wp_register_script(
             $handle,
@@ -1991,7 +2004,7 @@ class CC_Smart_TOC
            . "    var select = data.select;\n"
            . "    var dispatch = data.dispatch;\n"
            . "\n"
-           . "    const BLOCK_NAME = 'cc-smart-toc/toc';\n"
+           . "    const BLOCK_NAME = 'ccstoc/toc';\n"
            . "\n"
            . "    blocks.registerBlockType(BLOCK_NAME, {\n"
            . "        title: 'Smart TOC',\n"
@@ -2018,16 +2031,16 @@ class CC_Smart_TOC
 }
 
 /** Initialize class */
-global $cc_smart_toc_instance;
-$cc_smart_toc_instance = new CC_Smart_TOC();
+global $ccstoc_instance;
+$ccstoc_instance = new CCSTOC_Main();
 
 
-class CC_Smart_TOC_Widget extends WP_Widget
+class CCSTOC_Widget extends WP_Widget
 {
     public function __construct()
     {
         parent::__construct(
-            'cc_smart_toc_widget',
+            'ccstoc_widget',
             __('Smart TOC (Sidebar)', 'cc-smart-toc'),
             ['description' => __('Insert TOC into sidebar with fixed scroll threshold', 'cc-smart-toc')]
         );
@@ -2036,7 +2049,7 @@ class CC_Smart_TOC_Widget extends WP_Widget
 
     public function widget($args, $instance)
     {
-        global $post, $cc_smart_toc_cache, $cc_smart_toc_instance;
+        global $post, $ccstoc_cache, $ccstoc_instance;
 
         if (!is_singular() || !$post) {
             return;
@@ -2046,9 +2059,9 @@ class CC_Smart_TOC_Widget extends WP_Widget
         $is_in_content = doing_filter('the_content');
 
         if (!$is_in_content) {
-            if ($cc_smart_toc_instance && (
-                $cc_smart_toc_instance->is_excluded_by_posts($post->ID) ||
-                $cc_smart_toc_instance->is_excluded_by_terms($post->ID)
+            if ($ccstoc_instance && (
+                $ccstoc_instance->is_excluded_by_posts($post->ID) ||
+                $ccstoc_instance->is_excluded_by_terms($post->ID)
             )) {
                 return;
             }
@@ -2056,13 +2069,13 @@ class CC_Smart_TOC_Widget extends WP_Widget
         // If the post type is not enabled in settings, do not display the widget
         $post_type = get_post_type($post);
 
-        if ($cc_smart_toc_instance) {
-            if (method_exists($cc_smart_toc_instance, 'is_enabled_post_type')) {
-                if (!$cc_smart_toc_instance->is_enabled_post_type($post_type)) {
+        if ($ccstoc_instance) {
+            if (method_exists($ccstoc_instance, 'is_enabled_post_type')) {
+                if (!$ccstoc_instance->is_enabled_post_type($post_type)) {
                     return;
                 }
             } else {
-                $enabled_post_types = (array) get_option('cc_toc_post_types', []);
+                $enabled_post_types = (array) get_option('ccstoc_post_types', []);
                 if (empty($enabled_post_types) || !in_array($post_type, $enabled_post_types, true)) {
                     return;
                 }
@@ -2071,23 +2084,23 @@ class CC_Smart_TOC_Widget extends WP_Widget
 
         $pid = (int) $post->ID;
 
-        if (empty($cc_smart_toc_cache[$pid]['toc'])) {
-            if ($cc_smart_toc_instance) {
-                list($toc, $processed) = $cc_smart_toc_instance->generate($post->post_content);
-                $cc_smart_toc_cache[$pid] = [
+        if (empty($ccstoc_cache[$pid]['toc'])) {
+            if ($ccstoc_instance) {
+                list($toc, $processed) = $ccstoc_instance->generate($post->post_content);
+                $ccstoc_cache[$pid] = [
                     'toc'     => $toc,
                     'content' => $processed,
                 ];
             }
         }
 
-        if (empty($cc_smart_toc_cache[$pid]['toc'])) {
+        if (empty($ccstoc_cache[$pid]['toc'])) {
             return;
         }
         echo wp_kses_post($args['before_widget']);
 
-        echo '<div class="cc-toc-sidebar cc-toc-widget">';
-        echo wp_kses_post($cc_smart_toc_cache[ $pid ]['toc']);
+        echo '<div class="ccstoc-sidebar ccstoc-widget">';
+        echo wp_kses($ccstoc_cache[ $pid ]['toc'], $ccstoc_instance->get_toc_allowed_html());
         echo '</div>';
 
         echo wp_kses_post($args['after_widget']);

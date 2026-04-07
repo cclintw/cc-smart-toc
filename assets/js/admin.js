@@ -1,19 +1,19 @@
 jQuery(function ($) {
-  window.CCSmartTOC = window.CCSmartTOC || {};
-  window.CCSmartTOC.admin = window.CCSmartTOC.admin || {};
+  window.CCSTOC = window.CCSTOC || {};
+  window.CCSTOC.admin = window.CCSTOC.admin || {};
 
   // ============================================
   // 0) guards (avoid double init)
   // ============================================
-  if (window.CCSmartTOC.admin.inited) return;
-  window.CCSmartTOC.admin.inited = true;
+  if (window.CCSTOC.admin.inited) return;
+  window.CCSTOC.admin.inited = true;
 
   // ============================================
   // 1) UI visibility
   // ============================================
   function updateVisibility() {
-    var elTop = document.getElementById("cc_toc_pos_top");
-    var elLeft = document.getElementById("cc_toc_pos_left");
+    var elTop = document.getElementById("ccstoc_pos_top");
+    var elLeft = document.getElementById("ccstoc_pos_left");
 
     var posTop = !!(elTop && elTop.checked);
     var posLeft = !!(elLeft && elLeft.checked);
@@ -34,7 +34,7 @@ jQuery(function ($) {
   // ============================================
   function getEnabledPostTypes() {
     var list = [];
-    var nodes = document.querySelectorAll('input[name="cc_toc_post_types[]"]:checked');
+    var nodes = document.querySelectorAll('input[name="ccstoc_post_types[]"]:checked');
     for (var i = 0; i < nodes.length; i++) {
       list.push(nodes[i].value);
     }
@@ -43,7 +43,7 @@ jQuery(function ($) {
 
   function getAdminVar(path, fallback) {
     // path example: ['i18n','placeholder_tax']
-    var cur = window.CCSmartTOCAdmin;
+    var cur = window.CCSTOCAdmin;
     for (var i = 0; i < path.length; i++) {
       var key = path[i];
       if (!cur || typeof cur !== "object" || !(key in cur)) return fallback;
@@ -78,15 +78,15 @@ jQuery(function ($) {
           }
 
           // 只要已經切到 custom，就立刻更新 preview（不需要滾動）
-          if (window.CCSmartTOC.admin.customPreviewApplyNow) {
-            window.CCSmartTOC.admin.customPreviewApplyNow();
+          if (window.CCSTOC.admin.customPreviewApplyNow) {
+            window.CCSTOC.admin.customPreviewApplyNow();
           }
         },
         clear: function () {
           $input.val("");
 
-          if (window.CCSmartTOC.admin.customPreviewApplyNow) {
-            window.CCSmartTOC.admin.customPreviewApplyNow();
+          if (window.CCSTOC.admin.customPreviewApplyNow) {
+            window.CCSTOC.admin.customPreviewApplyNow();
           }
         },
       });
@@ -96,8 +96,8 @@ jQuery(function ($) {
   // ============================================
   // 4) Select2 init (init once, no destroy/recreate on post type change)
   // ============================================
-  var $termsEl = $(".cc-toc-select2-ajax");
-  var $postsEl = $(".cc-toc-select2-posts-ajax");
+  var $termsEl = $(".ccstoc-select2-ajax");
+  var $postsEl = $(".ccstoc-select2-posts-ajax");
 
   function initSelect2TermsOnce() {
     if (!$termsEl.length || !$.fn.select2) return;
@@ -115,7 +115,7 @@ jQuery(function ($) {
         delay: 200,
         data: function (params) {
           return {
-            action: "cc_toc_search_terms",
+            action: "ccstoc_search_terms",
             nonce: getAdminVar(["nonce"], ""),
             q: params && params.term ? params.term : "",
             post_types: getEnabledPostTypes(),
@@ -146,7 +146,7 @@ jQuery(function ($) {
         delay: 200,
         data: function (params) {
           return {
-            action: "cc_toc_search_posts",
+            action: "ccstoc_search_posts",
             nonce: getAdminVar(["nonce"], ""),
             q: params && params.term ? params.term : "",
             post_types: getEnabledPostTypes(),
@@ -172,7 +172,7 @@ jQuery(function ($) {
     preview.dataset.ccInited = "1";
 
     function getCheckedFrameStyle() {
-      var el = document.querySelector('input[name="cc_toc_frame_style"]:checked');
+      var el = document.querySelector('input[name="ccstoc_frame_style"]:checked');
       return el ? el.value || "thin" : "thin";
     }
 
@@ -215,26 +215,26 @@ jQuery(function ($) {
     }
 
     function getCheckedNumberingStyle() {
-      var el = document.querySelector('select[name="cc_toc_numbering_style"]');
+      var el = document.querySelector('select[name="ccstoc_numbering_style"]');
       return el ? el.value || "none" : "none";
     }
 
     function getCustomModeEnabled() {
-      var el = document.querySelector('input[name="cc_toc_custom_mode"]');
+      var el = document.querySelector('input[name="ccstoc_custom_mode"]');
       return el ? !!el.checked : false;
     }
 
     function getCustomToken(level) {
       var name =
         level === "h2"
-          ? "cc_toc_custom_h2"
+          ? "ccstoc_custom_h2"
           : level === "h3"
-          ? "cc_toc_custom_h3"
+          ? "ccstoc_custom_h3"
           : level === "h4"
-          ? "cc_toc_custom_h4"
+          ? "ccstoc_custom_h4"
           : level === "h5"
-          ? "cc_toc_custom_h5"
-          : "cc_toc_custom_h2";
+          ? "ccstoc_custom_h5"
+          : "ccstoc_custom_h2";
 
       var el = document.querySelector('select[name="' + name + '"]');
       return el ? el.value || " " : " ";
@@ -627,13 +627,13 @@ jQuery(function ($) {
     }
 
     function refresh() {
-      var checkedTheme = document.querySelector('input.cc-theme-radio[name="cc_toc_theme_color"]:checked');
+      var checkedTheme = document.querySelector('input.cc-theme-radio[name="ccstoc_theme_color"]:checked');
       if (checkedTheme) applyPreviewFromInput(checkedTheme);
       else applyNumberingPreview();
     }
 
     // theme change
-    var themeRadios = document.querySelectorAll('input.cc-theme-radio[name="cc_toc_theme_color"]');
+    var themeRadios = document.querySelectorAll('input.cc-theme-radio[name="ccstoc_theme_color"]');
     for (var i = 0; i < themeRadios.length; i++) {
       themeRadios[i].addEventListener("change", function () {
         applyPreviewFromInput(this);
@@ -641,20 +641,20 @@ jQuery(function ($) {
     }
 
     // frame change
-    var frameRadios = document.querySelectorAll('input[name="cc_toc_frame_style"]');
+    var frameRadios = document.querySelectorAll('input[name="ccstoc_frame_style"]');
     for (var j = 0; j < frameRadios.length; j++) {
       frameRadios[j].addEventListener("change", refresh);
     }
 
     // numbering style change
-    var styleSel = document.querySelector('select[name="cc_toc_numbering_style"]');
+    var styleSel = document.querySelector('select[name="ccstoc_numbering_style"]');
     if (styleSel) styleSel.addEventListener("change", refresh);
 
     // custom mode toggle + per-level selects
-    var customModeEl = document.querySelector('input[name="cc_toc_custom_mode"]');
+    var customModeEl = document.querySelector('input[name="ccstoc_custom_mode"]');
     if (customModeEl) customModeEl.addEventListener("change", refresh);
 
-    var customNames = ["cc_toc_custom_h2", "cc_toc_custom_h3", "cc_toc_custom_h4", "cc_toc_custom_h5"];
+    var customNames = ["ccstoc_custom_h2", "ccstoc_custom_h3", "ccstoc_custom_h4", "ccstoc_custom_h5"];
     for (var k = 0; k < customNames.length; k++) {
       (function (name) {
         var el = document.querySelector('select[name="' + name + '"]');
@@ -670,10 +670,10 @@ jQuery(function ($) {
   // ============================================
   updateVisibility();
 
-  var posTopEl = document.getElementById("cc_toc_pos_top");
+  var posTopEl = document.getElementById("ccstoc_pos_top");
   if (posTopEl) posTopEl.addEventListener("change", updateVisibility);
 
-  var posLeftEl = document.getElementById("cc_toc_pos_left");
+  var posLeftEl = document.getElementById("ccstoc_pos_left");
   if (posLeftEl) posLeftEl.addEventListener("change", updateVisibility);
 
   initColorPickerOnce();
@@ -682,7 +682,7 @@ jQuery(function ($) {
   initSelect2PostsOnce();
 
   // post types changed：no need to rebuild select2
-  var postTypeInputs = document.querySelectorAll('input[name="cc_toc_post_types[]"]');
+  var postTypeInputs = document.querySelectorAll('input[name="ccstoc_post_types[]"]');
   for (var i = 0; i < postTypeInputs.length; i++) {
     postTypeInputs[i].addEventListener("change", function () {
       if ($termsEl.length && $termsEl.hasClass("select2-hidden-accessible")) {
@@ -714,13 +714,13 @@ jQuery(function ($) {
     };
 
     var getVal = function (fieldKey) {
-      var el = pick("cc_toc_custom_colors[" + fieldKey + "]");
+      var el = pick("ccstoc_custom_colors[" + fieldKey + "]");
       if (!el) return "";
       return (el.value || "").trim();
     };
 
     var getCustomFrameStyle = function () {
-      var el = pick("cc_toc_custom_frame_style");
+      var el = pick("ccstoc_custom_frame_style");
       return el ? (el.value || "thin") : "thin";
     };
 
@@ -894,7 +894,7 @@ jQuery(function ($) {
     };
 
     // Allow wpColorPicker change to force-update the custom preview even without scrolling
-    window.CCSmartTOC.admin.customPreviewApplyNow = function () {
+    window.CCSTOC.admin.customPreviewApplyNow = function () {
       if (!isCustomApplied) return; // 尚未切到 custom preview 就不更新，避免污染 theme
       applyCustomToPreview();
     };
@@ -949,7 +949,7 @@ jQuery(function ($) {
 
     // When the custom section is visible, color changes should reflect immediately
     var liveInputs = customScope.querySelectorAll(
-      'input.cc-color-field, select[name="cc_toc_custom_frame_style"]'
+      'input.cc-color-field, select[name="ccstoc_custom_frame_style"]'
     );
     for (var i = 0; i < liveInputs.length; i++) {
       liveInputs[i].addEventListener("input", function () {

@@ -6,8 +6,8 @@ if (!defined('ABSPATH')) {
 // -------------------------------------------------------
 // Sanitizers (Settings Page)
 // -------------------------------------------------------
-if (!function_exists('cc_toc_sanitize_hex_or_empty')) {
-    function cc_toc_sanitize_hex_or_empty($v)
+if (!function_exists('ccstoc_sanitize_hex_or_empty')) {
+    function ccstoc_sanitize_hex_or_empty($v)
     {
         $v = is_string($v) ? trim($v) : '';
         if ($v === '') {
@@ -17,16 +17,16 @@ if (!function_exists('cc_toc_sanitize_hex_or_empty')) {
     }
 }
 
-if (!function_exists('cc_toc_sanitize_int_nonneg')) {
-    function cc_toc_sanitize_int_nonneg($v, $default = 0)
+if (!function_exists('ccstoc_sanitize_int_nonneg')) {
+    function ccstoc_sanitize_int_nonneg($v, $default = 0)
     {
         $n = is_numeric($v) ? (int) $v : (int) $default;
         return max(0, $n);
     }
 }
 
-if (!function_exists('cc_toc_sanitize_post_types_array')) {
-    function cc_toc_sanitize_post_types_array($arr, $allowed_post_types)
+if (!function_exists('ccstoc_sanitize_post_types_array')) {
+    function ccstoc_sanitize_post_types_array($arr, $allowed_post_types)
     {
         $arr = is_array($arr) ? $arr : [];
         $out = [];
@@ -41,8 +41,8 @@ if (!function_exists('cc_toc_sanitize_post_types_array')) {
     }
 }
 
-if (!function_exists('cc_toc_sanitize_positions_array')) {
-    function cc_toc_sanitize_positions_array($arr)
+if (!function_exists('ccstoc_sanitize_positions_array')) {
+    function ccstoc_sanitize_positions_array($arr)
     {
         $arr = is_array($arr) ? $arr : [];
         $allow = ['top', 'left'];
@@ -59,7 +59,7 @@ if (!function_exists('cc_toc_sanitize_positions_array')) {
 }
 
 
-function cc_toc_settings_page()
+function ccstoc_settings_page()
 {
 
 
@@ -85,31 +85,31 @@ function cc_toc_settings_page()
     }
 
     // ---- normalized options ----
-    $positions   = cc_toc_sanitize_positions_array(get_option('cc_toc_positions', ['top']));
-    $auto_insert = sanitize_key((string) get_option('cc_toc_auto_insert_mode', 'top'));
+    $positions   = ccstoc_sanitize_positions_array(get_option('ccstoc_positions', ['top']));
+    $auto_insert = sanitize_key((string) get_option('ccstoc_auto_insert_mode', 'top'));
     if (!in_array($auto_insert, ['top', 'before_first_heading', 'after_first_paragraph'], true)) {
         $auto_insert = 'top';
     }
 
-    $post_types  = cc_toc_sanitize_post_types_array(get_option('cc_toc_post_types', ['post']), $allowed_post_types);
+    $post_types  = ccstoc_sanitize_post_types_array(get_option('ccstoc_post_types', ['post']), $allowed_post_types);
 
-    $scrollspy_offset      = cc_toc_sanitize_int_nonneg(get_option('cc_toc_scrollspy_offset', 100), 100);
+    $scrollspy_offset      = ccstoc_sanitize_int_nonneg(get_option('ccstoc_scrollspy_offset', 100), 100);
     $scrollspy_offset      = min(2000, $scrollspy_offset);
 
-    $scrollspy_offset_side = cc_toc_sanitize_int_nonneg(get_option('cc_toc_scrollspy_offset_side', 20), 20);
+    $scrollspy_offset_side = ccstoc_sanitize_int_nonneg(get_option('ccstoc_scrollspy_offset_side', 20), 20);
     $scrollspy_offset_side = min(50, $scrollspy_offset_side);
 
-    $side_position = sanitize_key((string) get_option('cc_toc_side_position', 'left'));
+    $side_position = sanitize_key((string) get_option('ccstoc_side_position', 'left'));
     if (!in_array($side_position, ['left', 'right'], true)) {
         $side_position = 'left';
     }
 
-    $handle_align = sanitize_key((string) get_option('cc_toc_handle_align', 'middle'));
+    $handle_align = sanitize_key((string) get_option('ccstoc_handle_align', 'middle'));
     if (!in_array($handle_align, ['top', 'middle', 'bottom'], true)) {
         $handle_align = 'middle';
     }
 
-    $min_headings = cc_toc_sanitize_int_nonneg(get_option('cc_toc_min_headings', 1), 1);
+    $min_headings = ccstoc_sanitize_int_nonneg(get_option('ccstoc_min_headings', 1), 1);
     if ($min_headings < 2) {
         $min_headings = 2;
     }
@@ -117,23 +117,23 @@ function cc_toc_settings_page()
         $min_headings = 10;
     }
 
-    $toc_label = (string) get_option('cc_toc_title_label', '');
+    $toc_label = (string) get_option('ccstoc_title_label', '');
 
-    $default_state = sanitize_key((string) get_option('cc_toc_default_state', 'open'));
+    $default_state = sanitize_key((string) get_option('ccstoc_default_state', 'open'));
     if (!in_array($default_state, ['open', 'closed'], true)) {
         $default_state = 'open';
     }
 
-    $numbering_style = sanitize_key((string) get_option('cc_toc_numbering_style', 'none'));
+    $numbering_style = sanitize_key((string) get_option('ccstoc_numbering_style', 'none'));
 
-    $max_level = sanitize_key((string) get_option('cc_toc_max_level', 'h3'));
+    $max_level = sanitize_key((string) get_option('ccstoc_max_level', 'h3'));
     if (!in_array($max_level, ['h2', 'h3', 'h4', 'h5', 'h6'], true)) {
         $max_level = 'h3';
     }
 
-    $close_on_click_desktop = !empty(get_option('cc_toc_close_on_click_desktop', 0));
+    $close_on_click_desktop = !empty(get_option('ccstoc_close_on_click_desktop', 0));
 
-    $fix_threshold = cc_toc_sanitize_int_nonneg(get_option('cc_toc_fix_threshold', 50), 50);
+    $fix_threshold = ccstoc_sanitize_int_nonneg(get_option('ccstoc_fix_threshold', 50), 50);
 
 
     ?>
@@ -143,8 +143,8 @@ function cc_toc_settings_page()
 	</h1>
 
 <form method="post" action="options.php">
-		<?php settings_fields('cc_toc_settings'); ?>
-		<?php do_settings_sections('cc_toc_settings'); ?>
+		<?php settings_fields('ccstoc_settings'); ?>
+		<?php do_settings_sections('ccstoc_settings'); ?>
 
 
 
@@ -168,7 +168,7 @@ function cc_toc_settings_page()
     ?>
 								<?php foreach ($allowed_post_types as $pt => $obj): ?>
 								<label>
-									<input type="checkbox" name="cc_toc_post_types[]"
+									<input type="checkbox" name="ccstoc_post_types[]"
 										value="<?php echo esc_attr($pt); ?>"
 										<?php checked(in_array($pt, $post_types, true)); ?>>
 									<?php echo esc_html($obj->labels->singular_name . ' (' . $pt . ')'); ?>
@@ -180,7 +180,7 @@ function cc_toc_settings_page()
 						<!-- Exclude terms -->
 
 						<?php
-            $exclude_terms_raw = get_option('cc_toc_exclude_terms', []);
+            $exclude_terms_raw = get_option('ccstoc_exclude_terms', []);
     $exclude_terms = is_array($exclude_terms_raw) ? array_values(array_filter(array_map('sanitize_text_field', $exclude_terms_raw))) : [];
     ?>
 						<tr>
@@ -189,8 +189,8 @@ function cc_toc_settings_page()
 							</th>
 							<td>
 								<div style="max-width:600px;">
-									<select name="cc_toc_exclude_terms[]" id="cc_toc_exclude_terms"
-										class="cc-toc-select2-ajax" multiple="multiple"
+									<select name="ccstoc_exclude_terms[]" id="ccstoc_exclude_terms"
+										class="ccstoc-select2-ajax" multiple="multiple"
 										style="min-width:320px; max-width:600px; width:100%;"
 										data-placeholder="<?php echo esc_attr__('Type to search terms…', 'cc-smart-toc'); ?>">
 										<?php
@@ -230,7 +230,7 @@ function cc_toc_settings_page()
 							</td>
 						</tr>
 						<?php
-          $exclude_posts_raw = get_option('cc_toc_exclude_posts', []);
+          $exclude_posts_raw = get_option('ccstoc_exclude_posts', []);
     $exclude_posts = is_array($exclude_posts_raw) ? array_values(array_filter(array_map('absint', $exclude_posts_raw))) : [];
     ?>
 						<tr>
@@ -239,8 +239,8 @@ function cc_toc_settings_page()
 							</th>
 							<td>
 								<div style="max-width:600px;">
-									<select name="cc_toc_exclude_posts[]" id="cc_toc_exclude_posts"
-										class="cc-toc-select2-posts-ajax" multiple="multiple"
+									<select name="ccstoc_exclude_posts[]" id="ccstoc_exclude_posts"
+										class="ccstoc-select2-posts-ajax" multiple="multiple"
 										style="min-width:320px; max-width:600px; width:100%;"
 										data-placeholder="<?php echo esc_attr__('Type to search posts…', 'cc-smart-toc'); ?>">
 										<?php
@@ -271,7 +271,7 @@ function cc_toc_settings_page()
 								<?php esc_html_e('Maximum Heading Depth', 'cc-smart-toc'); ?>
 							</th>
 							<td>
-								<select name="cc_toc_max_level" id="cc_toc_max_level">
+								<select name="ccstoc_max_level" id="ccstoc_max_level">
 									<option value="h2" <?php selected($max_level, 'h2'); ?>>
 										<?php esc_html_e('Display up to H2', 'cc-smart-toc'); ?>
 									</option>
@@ -306,7 +306,7 @@ function cc_toc_settings_page()
 								<?php esc_html_e('Display When', 'cc-smart-toc'); ?>
 							</th>
 							<td>
-								<select name="cc_toc_min_headings" style="width:60px;">
+								<select name="ccstoc_min_headings" style="width:60px;">
 									<?php for ($i = 2; $i <= 10; $i++): ?>
 									<option value="<?php echo esc_attr( $i ); ?>" <?php selected($min_headings, $i); ?>>
 	<?php echo esc_html( $i ); ?>
@@ -326,9 +326,9 @@ function cc_toc_settings_page()
 								<label>
 									<input
 										type="checkbox"
-										name="cc_toc_delete_data_on_uninstall"
+										name="ccstoc_delete_data_on_uninstall"
 										value="1"
-										<?php checked((string) get_option('cc_toc_delete_data_on_uninstall', '1'), '1'); ?>
+										<?php checked((string) get_option('ccstoc_delete_data_on_uninstall', '1'), '1'); ?>
 									/>
 									<?php esc_html_e('Delete plugin settings when uninstalling this plugin', 'cc-smart-toc'); ?>
 								</label>
@@ -361,14 +361,14 @@ function cc_toc_settings_page()
 							<td>
 
 								<label class="switch">
-									<input type="checkbox" id="cc_toc_pos_top" name="cc_toc_positions[]" value="top"
+									<input type="checkbox" id="ccstoc_pos_top" name="ccstoc_positions[]" value="top"
 										<?php checked(in_array('top', $positions, true)); ?>>
 									<span class="slider round"></span>
 								</label>
 								<div id="cc_position_in_content" style="padding:1rem 0;">
 									<strong><?php esc_html_e('Position in Content', 'cc-smart-toc'); ?></strong><br>
                   
-									<select name="cc_toc_auto_insert_mode">
+									<select name="ccstoc_auto_insert_mode">
 										<option value="top" <?php selected($auto_insert, 'top'); ?>>
 											<?php esc_html_e('Top of content', 'cc-smart-toc'); ?>
 										</option>
@@ -384,13 +384,13 @@ function cc_toc_settings_page()
 									<p><strong><?php esc_html_e('Initial display settings', 'cc-smart-toc'); ?></strong>
 									</p>
 									<label>
-										<input type="radio" name="cc_toc_default_state" value="open"
+										<input type="radio" name="ccstoc_default_state" value="open"
 											<?php checked($default_state, 'open'); ?>>
 										<?php esc_html_e('Expanded', 'cc-smart-toc'); ?>
 									</label><br>
 
 									<label>
-										<input type="radio" name="cc_toc_default_state" value="closed"
+										<input type="radio" name="ccstoc_default_state" value="closed"
 											<?php checked($default_state, 'closed'); ?>>
 										<?php esc_html_e('Collapsed', 'cc-smart-toc'); ?>
 									</label>
@@ -404,7 +404,7 @@ function cc_toc_settings_page()
 							</th>
 							<td>
 								<label class="switch">
-									<input type="checkbox" id="cc_toc_pos_left" name="cc_toc_positions[]" value="left"
+									<input type="checkbox" id="ccstoc_pos_left" name="ccstoc_positions[]" value="left"
 										<?php checked(in_array('left', $positions, true)); ?>>
 									<span class="slider round"></span>
 								</label>
@@ -413,12 +413,12 @@ function cc_toc_settings_page()
 
 									<strong><?php esc_html_e('TOC Display Position', 'cc-smart-toc'); ?></strong><br>
 									<label>
-										<input type="radio" name="cc_toc_side_position" value="left"
+										<input type="radio" name="ccstoc_side_position" value="left"
 											<?php checked($side_position, 'left'); ?>>
 										<?php esc_html_e('Left', 'cc-smart-toc'); ?>
 									</label><br>
 									<label>
-										<input type="radio" name="cc_toc_side_position" value="right"
+										<input type="radio" name="ccstoc_side_position" value="right"
 											<?php checked($side_position, 'right'); ?>>
 										<?php esc_html_e('Right', 'cc-smart-toc'); ?>
 									</label><br>
@@ -426,17 +426,17 @@ function cc_toc_settings_page()
 									<p>
 										<strong><?php esc_html_e('TOC Toggle Position', 'cc-smart-toc'); ?></strong><br>
 										<label>
-											<input type="radio" name="cc_toc_handle_align" value="top"
+											<input type="radio" name="ccstoc_handle_align" value="top"
 												<?php checked($handle_align, 'top'); ?>>
 											<?php esc_html_e('Top', 'cc-smart-toc'); ?>
 										</label><br>
 										<label>
-											<input type="radio" name="cc_toc_handle_align" value="middle"
+											<input type="radio" name="ccstoc_handle_align" value="middle"
 												<?php checked($handle_align, 'middle'); ?>>
 											<?php esc_html_e('Middle', 'cc-smart-toc'); ?>
 										</label><br>
 										<label>
-											<input type="radio" name="cc_toc_handle_align" value="bottom"
+											<input type="radio" name="ccstoc_handle_align" value="bottom"
 												<?php checked($handle_align, 'bottom'); ?>>
 											<?php esc_html_e('Bottom', 'cc-smart-toc'); ?>
 										</label>
@@ -448,7 +448,7 @@ function cc_toc_settings_page()
                       <strong><?php esc_html_e('TOC Top Offset', 'cc-smart-toc'); ?></strong>
                       <input
                         type="number"
-                        name="cc_toc_scrollspy_offset"
+                        name="ccstoc_scrollspy_offset"
                         value="<?php echo esc_attr($scrollspy_offset); ?>" min="0" step="1" 
                         style="width:65px;"
                       /> 
@@ -459,7 +459,7 @@ function cc_toc_settings_page()
                       <strong><?php esc_html_e('TOC Side Offset', 'cc-smart-toc'); ?></strong>
                       <input
                         type="number"
-                        name="cc_toc_scrollspy_offset_side"
+                        name="ccstoc_scrollspy_offset_side"
                         value="<?php echo esc_attr($scrollspy_offset_side); ?>" min="0" step="1" 
                         style="width:65px;"
                       /> 
@@ -469,7 +469,7 @@ function cc_toc_settings_page()
                         <label>
                           <input
                             type="checkbox"
-                            name="cc_toc_close_on_click_desktop"
+                            name="ccstoc_close_on_click_desktop"
                             value="1"
                             <?php checked(!empty($close_on_click_desktop)); ?>
                           />
@@ -495,7 +495,7 @@ function cc_toc_settings_page()
 
     <strong><?php esc_html_e('Fix TOC Position After Scrolling', 'cc-smart-toc'); ?></strong>
 
-    <input type="number" name="cc_toc_fix_threshold"
+    <input type="number" name="ccstoc_fix_threshold"
            value="<?php echo esc_attr($fix_threshold); ?>" 
            min="0" step="1" style="width: 65px;" /> <?php esc_html_e('px', 'cc-smart-toc');?>
 
@@ -533,7 +533,7 @@ function cc_toc_settings_page()
 								<?php esc_html_e('Table of Contents Title', 'cc-smart-toc'); ?>
 							</th>
 							<td>
-								<input type="text" name="cc_toc_title_label"
+								<input type="text" name="ccstoc_title_label"
 									value="<?php echo esc_attr($toc_label); ?>"
 									style="width:200px;" placeholder="<?php echo esc_attr__('Table of Contents', 'cc-smart-toc'); ?>">
 							</td>
@@ -545,7 +545,7 @@ function cc_toc_settings_page()
 								<?php esc_html_e('Default Counter Style', 'cc-smart-toc'); ?>
 							</th>
 							<td>
-								<select name="cc_toc_numbering_style" id="cc_toc_style" style="width:260px;">
+								<select name="ccstoc_numbering_style" id="ccstoc_style" style="width:260px;">
 
 									<!-- 1. Basic -->
 									<optgroup label="<?php echo esc_attr__('Basic', 'cc-smart-toc'); ?>">
@@ -652,8 +652,8 @@ function cc_toc_settings_page()
 							<td>
 
 								<label>
-								<?php $custom_mode = !empty(get_option('cc_toc_custom_mode', 0)); ?>
-                  <input type="checkbox" name="cc_toc_custom_mode" value="1"
+								<?php $custom_mode = !empty(get_option('ccstoc_custom_mode', 0)); ?>
+                  <input type="checkbox" name="ccstoc_custom_mode" value="1"
 	                <?php checked($custom_mode); ?>>
 									<?php esc_html_e('Enable custom mode (overrides all preset styles above)', 'cc-smart-toc'); ?>
 								</label>
@@ -662,20 +662,20 @@ function cc_toc_settings_page()
 								<div style="margin-top:12px; padding:10px; border:1px solid #ddd;">
 
 									<strong><?php esc_html_e('H2 Style:', 'cc-smart-toc'); ?></strong><br>
-									<select name="cc_toc_custom_h2" style="width:200px;">
-										<option value="" <?php selected(get_option('cc_toc_custom_h2', ''), ''); ?>><?php esc_html_e('None', 'cc-smart-toc'); ?>
+									<select name="ccstoc_custom_h2" style="width:200px;">
+										<option value="" <?php selected(get_option('ccstoc_custom_h2', ''), ''); ?>><?php esc_html_e('None', 'cc-smart-toc'); ?>
 										</option>
-										<option value="%1" <?php selected(get_option('cc_toc_custom_h2'), '%1'); ?>><?php esc_html_e('Number', 'cc-smart-toc'); ?>
+										<option value="%1" <?php selected(get_option('ccstoc_custom_h2'), '%1'); ?>><?php esc_html_e('Number', 'cc-smart-toc'); ?>
 											(1)</option>
-										<option value="%1z" <?php selected(get_option('cc_toc_custom_h2'), '%1z'); ?>><?php esc_html_e('Zero Number', 'cc-smart-toc'); ?>
+										<option value="%1z" <?php selected(get_option('ccstoc_custom_h2'), '%1z'); ?>><?php esc_html_e('Zero Number', 'cc-smart-toc'); ?>
 											(01)</option>
 
-										<option value="●" <?php selected(get_option('cc_toc_custom_h2'), '●'); ?>><?php esc_html_e('Bullet', 'cc-smart-toc'); ?>
+										<option value="●" <?php selected(get_option('ccstoc_custom_h2'), '●'); ?>><?php esc_html_e('Bullet', 'cc-smart-toc'); ?>
 											(●)</option>
 
-										<option value="•" <?php selected(get_option('cc_toc_custom_h2'), '•'); ?>><?php esc_html_e('Disc', 'cc-smart-toc'); ?>
+										<option value="•" <?php selected(get_option('ccstoc_custom_h2'), '•'); ?>><?php esc_html_e('Disc', 'cc-smart-toc'); ?>
 											(•)</option>
-										<option value="-" <?php selected(get_option('cc_toc_custom_h2'), '-'); ?>><?php esc_html_e('Dash', 'cc-smart-toc'); ?>
+										<option value="-" <?php selected(get_option('ccstoc_custom_h2'), '-'); ?>><?php esc_html_e('Dash', 'cc-smart-toc'); ?>
 											(-)</option>
 									</select>
 
@@ -683,48 +683,48 @@ function cc_toc_settings_page()
 									<br><br>
 
 									<strong><?php esc_html_e('H3 Style:', 'cc-smart-toc'); ?></strong><br>
-									<select name="cc_toc_custom_h3" style="width:200px;">
-										<option value="" <?php selected(get_option('cc_toc_custom_h3', ''), ''); ?>><?php esc_html_e('None', 'cc-smart-toc'); ?>
+									<select name="ccstoc_custom_h3" style="width:200px;">
+										<option value="" <?php selected(get_option('ccstoc_custom_h3', ''), ''); ?>><?php esc_html_e('None', 'cc-smart-toc'); ?>
 										</option>
-										<option value="%1" <?php selected(get_option('cc_toc_custom_h3'), '%1'); ?>><?php esc_html_e('Number', 'cc-smart-toc'); ?>
+										<option value="%1" <?php selected(get_option('ccstoc_custom_h3'), '%1'); ?>><?php esc_html_e('Number', 'cc-smart-toc'); ?>
 											(1)</option>
-										<option value="%1z" <?php selected(get_option('cc_toc_custom_h3'), '%1z'); ?>><?php esc_html_e('Zero Number', 'cc-smart-toc'); ?>
+										<option value="%1z" <?php selected(get_option('ccstoc_custom_h3'), '%1z'); ?>><?php esc_html_e('Zero Number', 'cc-smart-toc'); ?>
 											(01)</option>
-                    <option value="●" <?php selected(get_option('cc_toc_custom_h3'), '●'); ?>><?php esc_html_e('Bullet', 'cc-smart-toc'); ?>
+                    <option value="●" <?php selected(get_option('ccstoc_custom_h3'), '●'); ?>><?php esc_html_e('Bullet', 'cc-smart-toc'); ?>
 											(●)</option>
-										<option value="•" <?php selected(get_option('cc_toc_custom_h3'), '•'); ?>><?php esc_html_e('Disc', 'cc-smart-toc'); ?>
+										<option value="•" <?php selected(get_option('ccstoc_custom_h3'), '•'); ?>><?php esc_html_e('Disc', 'cc-smart-toc'); ?>
 											(•)</option>
-										<option value="-" <?php selected(get_option('cc_toc_custom_h3'), '-'); ?>><?php esc_html_e('Dash', 'cc-smart-toc'); ?>
+										<option value="-" <?php selected(get_option('ccstoc_custom_h3'), '-'); ?>><?php esc_html_e('Dash', 'cc-smart-toc'); ?>
 											(-)</option>
 									</select>
 
 									<br><br>
 
 									<strong><?php esc_html_e('H4 Style:', 'cc-smart-toc'); ?></strong><br>
-									<select name="cc_toc_custom_h4" style="width:200px;">
-										<option value="" <?php selected(get_option('cc_toc_custom_h4', ''), ''); ?>><?php esc_html_e('None', 'cc-smart-toc'); ?>
+									<select name="ccstoc_custom_h4" style="width:200px;">
+										<option value="" <?php selected(get_option('ccstoc_custom_h4', ''), ''); ?>><?php esc_html_e('None', 'cc-smart-toc'); ?>
 										</option>
 			
-                    <option value="○" <?php selected(get_option('cc_toc_custom_h4'), '○'); ?>><?php esc_html_e('Circle', 'cc-smart-toc'); ?>
+                    <option value="○" <?php selected(get_option('ccstoc_custom_h4'), '○'); ?>><?php esc_html_e('Circle', 'cc-smart-toc'); ?>
 											(○)</option>
-                    <option value="▸" <?php selected(get_option('cc_toc_custom_h4'), '▸'); ?>><?php esc_html_e('Chevron', 'cc-smart-toc'); ?>
+                    <option value="▸" <?php selected(get_option('ccstoc_custom_h4'), '▸'); ?>><?php esc_html_e('Chevron', 'cc-smart-toc'); ?>
 											(▸)</option>
-										<option value="•" <?php selected(get_option('cc_toc_custom_h4'), '•'); ?>><?php esc_html_e('Disc', 'cc-smart-toc'); ?>
+										<option value="•" <?php selected(get_option('ccstoc_custom_h4'), '•'); ?>><?php esc_html_e('Disc', 'cc-smart-toc'); ?>
 											(•)</option>
-										<option value="-" <?php selected(get_option('cc_toc_custom_h4'), '-'); ?>><?php esc_html_e('Dash', 'cc-smart-toc'); ?>
+										<option value="-" <?php selected(get_option('ccstoc_custom_h4'), '-'); ?>><?php esc_html_e('Dash', 'cc-smart-toc'); ?>
 											(-)</option>
 									</select>
 
 									<br><br>
 				          <strong><?php esc_html_e('H5 Style:', 'cc-smart-toc'); ?></strong><br>
-									<select name="cc_toc_custom_h5" style="width:200px;">
-										<option value="" <?php selected(get_option('cc_toc_custom_h5', ''), ''); ?>><?php esc_html_e('None', 'cc-smart-toc'); ?>
+									<select name="ccstoc_custom_h5" style="width:200px;">
+										<option value="" <?php selected(get_option('ccstoc_custom_h5', ''), ''); ?>><?php esc_html_e('None', 'cc-smart-toc'); ?>
 										</option>
-										<option value="•" <?php selected(get_option('cc_toc_custom_h5'), '•'); ?>><?php esc_html_e('Disc', 'cc-smart-toc'); ?>
+										<option value="•" <?php selected(get_option('ccstoc_custom_h5'), '•'); ?>><?php esc_html_e('Disc', 'cc-smart-toc'); ?>
 											(•)</option>
-										<option value="-" <?php selected(get_option('cc_toc_custom_h5'), '-'); ?>><?php esc_html_e('Dash', 'cc-smart-toc'); ?>
+										<option value="-" <?php selected(get_option('ccstoc_custom_h5'), '-'); ?>><?php esc_html_e('Dash', 'cc-smart-toc'); ?>
 											(-)</option>
-                    <option value="▸" <?php selected(get_option('cc_toc_custom_h5'), '▸'); ?>><?php esc_html_e('Chevron', 'cc-smart-toc'); ?>
+                    <option value="▸" <?php selected(get_option('ccstoc_custom_h5'), '▸'); ?>><?php esc_html_e('Chevron', 'cc-smart-toc'); ?>
 											(▸)</option>
 									</select>
 
@@ -747,7 +747,7 @@ function cc_toc_settings_page()
               <th scope="row"><?php esc_html_e('Frame Style', 'cc-smart-toc'); ?></th>
               <td>
                 <?php
-                $frame = get_option('cc_toc_frame_style', 'thin');
+                $frame = get_option('ccstoc_frame_style', 'thin');
     $frame_opts = [
       'none'   => __('None', 'cc-smart-toc'),
       'thin'   => __('Thin', 'cc-smart-toc'),
@@ -758,7 +758,7 @@ function cc_toc_settings_page()
     foreach ($frame_opts as $val => $label) :
         ?>
                   <label style="margin-right:14px;display:inline-block;">
-                    <input type="radio" name="cc_toc_frame_style" value="<?php echo esc_attr($val); ?>" <?php checked($frame, $val); ?> />
+                    <input type="radio" name="ccstoc_frame_style" value="<?php echo esc_attr($val); ?>" <?php checked($frame, $val); ?> />
                     <?php echo esc_html($label); ?>
                   </label>
                 <?php endforeach; ?>
@@ -770,7 +770,7 @@ function cc_toc_settings_page()
   <th scope="row"><?php esc_html_e('Theme Color', 'cc-smart-toc'); ?></th>
   <td>
     <?php
-    $theme = get_option('cc_toc_theme_color', 'default');
+    $theme = get_option('ccstoc_theme_color', 'default');
 
     $theme_groups = [
       'basic' => [
@@ -882,7 +882,7 @@ function cc_toc_settings_page()
     ];
     ?>
 
-    <div class="cc-toc-theme-picker cc-theme-layout" style="display:flex;gap:1rem;">
+    <div class="cc-smart-toc-theme-picker cc-theme-layout" style="display:flex;gap:1rem;">
       <div class="cc-theme-left" style="flex:1;">
         <?php foreach ($theme_groups as $group_key => $group) : ?>
           <div class="cc-theme-group">
@@ -914,7 +914,7 @@ function cc_toc_settings_page()
                 <input
                   type="radio"
                   id="cc-theme-<?php echo esc_attr($val); ?>"
-                  name="cc_toc_theme_color"
+                  name="ccstoc_theme_color"
                   value="<?php echo esc_attr($val); ?>"
                   <?php checked($theme, $val); ?>
                   class="cc-theme-radio"
@@ -1049,9 +1049,9 @@ $theme_short_labels = [
           <tbody>
 
                 <?php
-    $custom = (array) get_option('cc_toc_custom_colors', []);
-    $apply  = (array) get_option('cc_toc_custom_apply', []);
-    $custom_frame_style = get_option('cc_toc_custom_frame_style', 'thin');
+    $custom = (array) get_option('ccstoc_custom_colors', []);
+    $apply  = (array) get_option('ccstoc_custom_apply', []);
+    $custom_frame_style = get_option('ccstoc_custom_frame_style', 'thin');
 
     $fields = [
       'title_color'  => __('Title Color', 'cc-smart-toc'),
@@ -1089,7 +1089,7 @@ $theme_short_labels = [
         </label>
   </th>
   <td>
-        <select name="cc_toc_custom_frame_style">
+        <select name="ccstoc_custom_frame_style">
           <?php foreach ($border_style_options as $k => $text) : ?>
             <option value="<?php echo esc_attr($k); ?>" <?php selected($custom_frame_style, $k); ?>>
               <?php echo esc_html($text); ?>
@@ -1104,7 +1104,7 @@ $theme_short_labels = [
                   <?php foreach ($fields as $key => $label) :
 
                       $val_raw = isset($custom[$key]) ? (string) $custom[$key] : (string) ($defaults[$key] ?? '');
-                      $val = cc_toc_sanitize_hex_or_empty($val_raw);
+                      $val = ccstoc_sanitize_hex_or_empty($val_raw);
                       ?>
                   <tr><th scope="row">
                       <label style="display:inline-block;min-width:140px;font-weight:600;">
@@ -1117,7 +1117,7 @@ $theme_short_labels = [
                       <input
                         type="text"
                         class="cc-color-field"
-                        name="cc_toc_custom_colors[<?php echo esc_attr($key); ?>]"
+                        name="ccstoc_custom_colors[<?php echo esc_attr($key); ?>]"
                         value="<?php echo esc_attr($val); ?>"
                         data-default-color="<?php echo esc_attr($defaults[$key] ?? ''); ?>"/>
 
@@ -1151,7 +1151,7 @@ $theme_short_labels = [
                   <label style="margin-right:14px;display:inline-block;">
                     <input
                       type="checkbox"
-                      name="cc_toc_custom_apply[]"
+                      name="ccstoc_custom_apply[]"
                       value="<?php echo esc_attr($val); ?>"
                       <?php checked(in_array($val, $apply, true)); ?>
                     />
@@ -1274,32 +1274,6 @@ $theme_short_labels = [
 
 
 
-			<!-- Custom CSS -->
-
-<h2><?php esc_html_e('Custom CSS', 'cc-smart-toc'); ?></h2>
-
-<div class="table-wrap">
-	<table class="form-table" role="presentation">
-		<tbody>
-			<tr>
-				<th scope="row">
-					<?php esc_html_e('Custom CSS', 'cc-smart-toc'); ?>
-				</th>
-				<td>
-					<textarea name="cc_toc_custom_css" rows="10"
-	style="width:100%; max-width:700px; font-family: monospace;"
-	placeholder="<?php echo esc_attr__(".cc-toc { }\n.cc-toc ul li { }", 'cc-smart-toc'); ?>"><?php
-    echo esc_textarea((string) get_option('cc_toc_custom_css', ''));
-    ?></textarea>
-
-					<p class="description">
-						<?php esc_html_e('Custom CSS will be applied to the TOC frontend output only.', 'cc-smart-toc'); ?>
-					</p>
-				</td>
-			</tr>
-                </tbody>
-                </table>
-              </div>
 
 
 <h2><?php esc_html_e('Shortcode & Block Editor', 'cc-smart-toc'); ?></h2>
@@ -1319,9 +1293,9 @@ $theme_short_labels = [
                 printf(
                     wp_kses_post(
                     /* translators: %s: shortcode example, e.g. [cc_toc] */
-__('Shortcode usage example: %s. Use the shortcode to insert the table of contents anywhere in a post. In code, use add_shortcode("cc_toc").', 'cc-smart-toc')
+__('Shortcode usage example: %s. Use the shortcode to insert the table of contents anywhere in a post. In code, use add_shortcode("ccstoc_toc").', 'cc-smart-toc')
                     ),
-                    '<strong>[cc_toc]</strong>'
+                    '<strong>[ccstoc_toc]</strong>'
                 );
     ?>
 				</td>
@@ -1333,7 +1307,7 @@ __('Shortcode usage example: %s. Use the shortcode to insert the table of conten
 					<?php esc_html_e('Block Editor', 'cc-smart-toc'); ?>
 				</th>
 				<td>
-					<?php esc_html_e('In the block editor, you can insert Smart TOC anywhere in a post.', 'cc-smart-toc'); ?>
+					<?php esc_html_e('In the block editor, you can insert CC Smart TOC anywhere in a post.', 'cc-smart-toc'); ?>
 				</td>
 			</tr>
 

@@ -16,7 +16,7 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
  * Option name: cc_toc_delete_data_on_uninstall
  * Value: '1' or 1
  */
-$delete_data = get_option('cc_toc_delete_data_on_uninstall', 1);
+$ccstoc_delete_data = get_option('ccstoc_delete_data_on_uninstall',1);
 
 if ((string) $delete_data !== '1') {
     return;
@@ -25,7 +25,7 @@ if ((string) $delete_data !== '1') {
 /**
  * Plugin options detected from plugin settings.
  */
-$option_keys = [
+$ccstoc_option_keys = [
     'cc_toc_delete_data_on_uninstall',
 
     // Settings (cc_toc_settings group)
@@ -59,7 +59,7 @@ $option_keys = [
     'cc_toc_fix_threshold',
 ];
 
-foreach ($option_keys as $key) {
-    delete_option($key);
+  foreach ($ccstoc_option_keys as $ccstoc_key) {
+   delete_option($ccstoc_key);
     delete_site_option($key);
 }

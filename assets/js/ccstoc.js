@@ -4,11 +4,11 @@
   // -----------------------------
   // Namespace + guard (avoid double init)
   // -----------------------------
-  window.CCSmartTOC = window.CCSmartTOC || {};
-  window.CCSmartTOC.frontend = window.CCSmartTOC.frontend || {};
+  window.CCSTOC = window.CCSTOC || {};
+  window.CCSTOC.frontend = window.CCSTOC.frontend || {};
 
-  if (window.CCSmartTOC.frontend.inited) return;
-  window.CCSmartTOC.frontend.inited = true;
+  if (window.CCSTOC.frontend.inited) return;
+  window.CCSTOC.frontend.inited = true;
 
   // -----------------------------
   // i18n
@@ -34,8 +34,8 @@
       hideToc: 'Hide table of contents',
       showToc: 'Show table of contents'
     },
-    (window.CC_SMART_TOC_I18N && typeof window.CC_SMART_TOC_I18N === 'object')
-      ? window.CC_SMART_TOC_I18N
+    (window.CCSTOC_I18N && typeof window.CCSTOC_I18N === 'object')
+      ? window.CCSTOC_I18N
       : {}
   );
 
@@ -118,7 +118,7 @@ function getSmoothScrollOffset() {
   // 0. Show the side handle after scrolling past a threshold
   // -----------------------------
   document.addEventListener('DOMContentLoaded', function () {
-    var el = document.querySelector('.cc-toc-side-handle');
+    var el = document.querySelector('.ccstoc-side-handle');
     if (!el) return;
 
     var THRESHOLD = 400;
@@ -140,14 +140,14 @@ function getSmoothScrollOffset() {
     if (!btn) return;
 
     // In-content auto-insert
-    var toc = btn.closest ? btn.closest('.cc-toc-inline .cc-toc') : null;
+    var toc = btn.closest ? btn.closest('.ccstoc-inline .ccstoc') : null;
 
     // Shortcode / block (sidebar widget / sidebar area)
-    if (!toc && btn.closest) toc = btn.closest('.cc-toc-sidebar .cc-toc');
+    if (!toc && btn.closest) toc = btn.closest('.ccstoc-sidebar .ccstoc');
 
     if (!toc) return;
 
-    var list = toc.querySelector('.cc-toc-list');
+    var list = toc.querySelector('.ccstoc-list');
 
     if (!list) return;
 
@@ -185,7 +185,7 @@ function getSmoothScrollOffset() {
   window.cc_toggle_toc_single = cc_toggle_toc_single;
 
   // Also attach to the namespace (reduce future global namespace pollution)
-  window.CCSmartTOC.frontend.toggleSingle = cc_toggle_toc_single;
+  window.CCSTOC.frontend.toggleSingle = cc_toggle_toc_single;
 
   // -----------------------------
   // Runtime state
@@ -194,7 +194,7 @@ function getSmoothScrollOffset() {
   var headings = []; // { id, el, top }
   var rafScrollSpyPending = false;
 
-  var sidebar = null; // .cc-toc-sidebar (first one, consistent with your current logic)
+  var sidebar = null; // .ccstoc-sidebar (first one, consistent with your current logic)
   var sidebarTop = 0;
   var fixThreshold = 80;
   var stopEl = null;
@@ -206,7 +206,7 @@ function getSmoothScrollOffset() {
   function buildScrollSpyCache() {
     tocLinks = [];
 
-    var nodes = $$('.cc-toc a[data-cc-toc-target]');
+    var nodes = $$('.ccstoc a[data-ccstoc-target]');
     if (!nodes || !nodes.length) {
       headings = [];
       return;
@@ -229,7 +229,7 @@ function getSmoothScrollOffset() {
 
     for (var j = 0; j < tocLinks.length; j++) {
       var link = tocLinks[j];
-      var id = link.getAttribute('data-cc-toc-target');
+      var id = link.getAttribute('data-ccstoc-target');
       var el = id ? document.getElementById(id) : null;
       if (!el) continue;
 
@@ -262,7 +262,7 @@ function getSmoothScrollOffset() {
       var li = link.closest ? link.closest('li') : null;
       if (!li) continue;
 
-      var id = link.getAttribute('data-cc-toc-target');
+      var id = link.getAttribute('data-ccstoc-target');
       if (id && id === currentId) li.classList.add('active');
       else li.classList.remove('active');
     }
@@ -288,7 +288,7 @@ function getSmoothScrollOffset() {
         link.addEventListener(
           'click',
           function (e) {
-            var targetId = this.getAttribute('data-cc-toc-target');
+            var targetId = this.getAttribute('data-ccstoc-target');
             var target = targetId ? document.getElementById(targetId) : null;
             if (!target) return;
 
@@ -301,15 +301,15 @@ function getSmoothScrollOffset() {
 
             // Side TOC close behavior (same as your logic)
             var closeDesktop = false;
-              if (window.CC_TOC_CLOSE_DESKTOP && typeof window.CC_TOC_CLOSE_DESKTOP.enabled !== 'undefined') {
-                var v = window.CC_TOC_CLOSE_DESKTOP.enabled;
+              if (window.CCSTOC_CLOSE_DESKTOP && typeof window.CCSTOC_CLOSE_DESKTOP.enabled !== 'undefined') {
+                var v = window.CCSTOC_CLOSE_DESKTOP.enabled;
                 closeDesktop = (v === true || v === 1 || v === '1');
               }
 
 
-            if (this.closest && this.closest('.cc-toc-side') && (isMobile() || closeDesktop)) {
-              var sideToc = $('.cc-toc-side');
-              var leftHandle = $('.cc-toc-side-handle');
+            if (this.closest && this.closest('.ccstoc-side') && (isMobile() || closeDesktop)) {
+              var sideToc = $('.ccstoc-side');
+              var leftHandle = $('.ccstoc-side-handle');
               if (sideToc && leftHandle) {
                 sideToc.classList.add('collapsed');
                 leftHandle.style.display = 'flex';
@@ -326,12 +326,12 @@ function getSmoothScrollOffset() {
   // 2.x Force sidebar TOC to be opened initially
   // -----------------------------
   function forceSidebarTocOpen() {
-    var sidebarTocs = $$('.cc-toc-sidebar .cc-toc');
+    var sidebarTocs = $$('.ccstoc-sidebar .ccstoc');
     if (!sidebarTocs || !sidebarTocs.length) return;
 
     for (var i = 0; i < sidebarTocs.length; i++) {
       var toc = sidebarTocs[i];
-      var list = toc.querySelector('.cc-toc-list');
+      var list = toc.querySelector('.ccstoc-list');
       if (!list) continue;
 
       list.style.overflow = 'hidden';
@@ -344,15 +344,15 @@ function getSmoothScrollOffset() {
   // Left-side TOC handle
   // -----------------------------
   function initLeftSideToc() {
-    var leftToc = $('.cc-toc-side');
-    var leftHandle = $('.cc-toc-side-handle');
+    var leftToc = $('.ccstoc-side');
+    var leftHandle = $('.ccstoc-side-handle');
 
     if (!leftToc || !leftHandle) return;
 
     leftToc.classList.add('collapsed');
     leftHandle.style.display = 'flex';
 
-    var closeBtn = leftToc.querySelector('.cc-toc-toggle-btn[role="button"]');
+    var closeBtn = leftToc.querySelector('.ccstoc-toggle-btn[role="button"]');
     if (closeBtn) {
       closeBtn.setAttribute('aria-label', t.hideToc);
       closeBtn.setAttribute('aria-expanded', 'true');
@@ -364,7 +364,7 @@ function getSmoothScrollOffset() {
     });
 
     leftToc.addEventListener('click', function (e) {
-      var btn = e.target && e.target.closest ? e.target.closest('.cc-toc-toggle-btn') : null;
+      var btn = e.target && e.target.closest ? e.target.closest('.ccstoc-toggle-btn') : null;
       if (!btn) return;
 
       leftToc.classList.add('collapsed');
@@ -446,7 +446,7 @@ function getSmoothScrollOffset() {
   }
 
   function initSidebarFixed() {
-    sidebar = $('.cc-toc-sidebar');
+    sidebar = $('.ccstoc-sidebar');
     if (!sidebar) return;
 
     fixThreshold = getFixThreshold();
@@ -498,7 +498,7 @@ function getSmoothScrollOffset() {
           var safeId = escapeCssId(id);
 
           var targets = document.querySelectorAll(
-            '.cc-toc a[href="#' + safeId + '"], .list-item[data-target="' + safeId + '"]'
+            '.ccstoc a[href="#' + safeId + '"], .list-item[data-target="' + safeId + '"]'
           );
 
           for (var j = 0; j < targets.length; j++) {

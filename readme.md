@@ -11,7 +11,7 @@ A powerful and flexible Table of Contents plugin for WordPress with H2–H6 supp
 | Requires at least | WordPress 5.8 |
 | Tested up to | WordPress 6.9 |
 | Requires PHP | 7.4 |
-| Stable version | 1.0.0 |
+| Stable version | 1.0.1 |
 | License | GPLv2 or later |
 | License URI | https://www.gnu.org/licenses/gpl-2.0.html |
 
@@ -48,6 +48,12 @@ It automatically extracts headings from your content and generates a dynamic nav
 4. Configure your preferences
 
 ## Changelog
+
+### 1.0.1
+- Remove Custom CSS feature
+- Improve security compliance
+- Minor code cleanup
+
 
 ### 1.0.0
 
